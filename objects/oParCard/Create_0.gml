@@ -58,6 +58,7 @@ startDepth = depth;
 shake = 0;
 flashAlpha = 0;
 flashColor = c_white;
+flashSpd = .05;
 
 //Shadow
 drawShadow = true;

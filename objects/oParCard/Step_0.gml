@@ -236,12 +236,9 @@ shadowY = lerp_dt(shadowY, shadowTargetY + shadowOffsetY, .2);
 shadowSize = lerp_dt(shadowSize, shadowTargetSize, .2);
 shadowAlpha = lerp_dt(shadowAlpha, shadowTargetAlpha, .3);
 
-#endregion
-
-
-#region --- Animation ---
-
-
-
+//Reduce Flash
+if flashAlpha > 0 {
+    flashAlpha -= delta(flashSpd);
+}
 
 #endregion

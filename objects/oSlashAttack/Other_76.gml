@@ -17,7 +17,9 @@ broadcastSprite("slashStartAnim", function(){
         new cardAnim(3, "x", -5),
         new cardAnim(3, "x", 4),
         new cardAnim(3, "x", -1),
-        new cardAnim(3, "goToTarget", true, false),
+        new cardAnim(3, "followPlaced", true, false),
+        new cardAnim(0, "goToTarget", true, false),
+        new cardAnim(0, "easeAngle", true, false),
         
         
     ]);

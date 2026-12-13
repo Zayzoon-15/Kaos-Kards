@@ -14,6 +14,18 @@ if drawShadow {
 //Draw Card
 drawCard3d(x + cardOffsetX + _shakeX, y + cardOffsetY + _shakeY, sprite_index, global.currentDeck.sprite, card3dRot, image_angle);
 
+
+//Draw Flash
+shader_set(shFlash);
+
+if flashAlpha > 0
+{
+    drawCard3d(x + cardOffsetX + _shakeX, y + cardOffsetY + _shakeY, sprite_index, global.currentDeck.sprite, card3dRot, image_angle, CARD_THICKNESS, flashColor, flashAlpha);
+}
+
+//Reset Shader
+shader_reset();
+
 /*
 //DEBUG STUFF
 var _state = "Placed";
