@@ -223,7 +223,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2026.0.0.16",
+    "IDEVersion":"2026.1.1.34",
   },
   "name":"KaosKards",
   "resources":[
@@ -390,6 +390,7 @@
     {"id":{"name":"oSettingsSubMenu","path":"objects/oSettingsSubMenu/oSettingsSubMenu.yy",},},
     {"id":{"name":"oShield","path":"objects/oShield/oShield.yy",},},
     {"id":{"name":"oShopBack","path":"objects/oShopBack/oShopBack.yy",},},
+    {"id":{"name":"oSlashAttack_1","path":"objects/oSlashAttack_1/oSlashAttack_1.yy",},},
     {"id":{"name":"oSlashAttack","path":"objects/oSlashAttack/oSlashAttack.yy",},},
     {"id":{"name":"oSlot","path":"objects/oSlot/oSlot.yy",},},
     {"id":{"name":"oSongTracker","path":"objects/oSongTracker/oSongTracker.yy",},},
@@ -532,6 +533,7 @@
     {"id":{"name":"scrAnims","path":"scripts/scrAnims/scrAnims.yy",},},
     {"id":{"name":"scrAttackEffects","path":"scripts/scrAttackEffects/scrAttackEffects.yy",},},
     {"id":{"name":"scrAudio","path":"scripts/scrAudio/scrAudio.yy",},},
+    {"id":{"name":"scrCardAss","path":"scripts/scrCardAss/scrCardAss.yy",},},
     {"id":{"name":"scrCardHand","path":"scripts/scrCardHand/scrCardHand.yy",},},
     {"id":{"name":"scrCards","path":"scripts/scrCards/scrCards.yy",},},
     {"id":{"name":"scrCardStates","path":"scripts/scrCardStates/scrCardStates.yy",},},

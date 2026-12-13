@@ -2,9 +2,9 @@
 event_inherited();
 
 //Movement
-gravity = .5;
-vspeed = -random_range(5,8);
-hspeed = random_range(1,5)*dir;
+d_gravity = .5;
+d_vspeed = -random_range(5,8);
+d_hspeed = random_range(1,5)*dir;
 spinSpd = random_range(1,5)*dir;
 
 //Scale

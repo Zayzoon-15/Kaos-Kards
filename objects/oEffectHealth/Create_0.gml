@@ -2,4 +2,4 @@
 event_inherited();
 
 //Move
-vspeed = -random_range(2,4);
+d_vspeed = -random_range(2,4);

@@ -8,4 +8,4 @@ hitOthers = false;
 setSize(.3,.3);
 
 //Number Effect
-effectNumber(x,y,value);
+effectNumber(x,y,value,"shield");

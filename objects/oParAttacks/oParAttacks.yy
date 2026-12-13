@@ -4,8 +4,8 @@
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":2,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":{"name":"oAttackCard","path":"objects/oAttackCard/oAttackCard.yy",},"eventNum":0,"eventType":4,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":1,"eventType":7,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
+    {"$GMEvent":"v1","%Name":"","collisionObjectId":{"name":"oParCard","path":"objects/oParCard/oParCard.yy",},"eventNum":0,"eventType":4,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
   "name":"oParAttacks",
@@ -14,7 +14,10 @@
     "name":"Attacks",
     "path":"folders/Objects/Attacks.yy",
   },
-  "parentObjectId":null,
+  "parentObjectId":{
+    "name":"oDeltaObject",
+    "path":"objects/oDeltaObject/oDeltaObject.yy",
+  },
   "persistent":false,
   "physicsAngularDamping":0.1,
   "physicsDensity":0.5,
@@ -33,7 +36,7 @@
     {"$GMObjectProperty":"v2","%Name":"value","filters":[],"listItems":[],"multiselect":false,"name":"value","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"-1","varType":0,},
     {"$GMObjectProperty":"v2","%Name":"card","filters":[
         "GMObject",
-      ],"listItems":[],"multiselect":false,"name":"card","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resource":{"name":"oAttackCard","path":"objects/oAttackCard/oAttackCard.yy",},"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"oAttackCard","varType":5,},
+      ],"listItems":[],"multiselect":false,"name":"card","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resource":{"name":"oCardTest","path":"objects/oCardTest/oCardTest.yy",},"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"oCardTest","varType":5,},
   ],
   "resourceType":"GMObject",
   "resourceVersion":"2.0",

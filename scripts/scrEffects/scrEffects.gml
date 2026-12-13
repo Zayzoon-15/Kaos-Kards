@@ -126,12 +126,20 @@ function effectHearts(_x,_y,_amount = 5,_sound = true,_xOffset = 30,_yOffset = 3
 ///@arg {real} _x The x pos of the effect
 ///@arg {real} _y The y pos of the effect
 ///@arg {real} _value The number to show
+///@arg {string} _type The type of number (normal, heal, damage)
+///@arg {bool} _crit If the value was a crit or not (it changes the look of the number)
+///@arg {constant.color} _baseColor The base text color (does not matter if type is not normal)
+///@arg {constant.color} _outlineColor The outline text color (does not matter if type is not normal)
 ///@arg {string} _layer The layer to make the effect on (Default = "Effects")
 ///@arg {real} _depthOveride The depth of the effect
-function effectNumber(_x,_y,_value,_layer = "Effects",_depthOveride = undefined)
+function effectNumber(_x,_y,_value,_type = "normal",_crit = false,_baseColor = c_white,_outlineColor = c_black,_layer = "Effects",_depthOveride = undefined)
 {
     var _inst = instance_create_layer(_x,_y,_layer,oEffectNum,{
-        value : _value
+        value : _value,
+        type : _type,
+        crit : _crit,
+        baseColor : _baseColor,
+        outlineColor : _outlineColor
     });
     
     //Depth Overide

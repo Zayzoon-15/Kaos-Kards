@@ -23,6 +23,7 @@ xspd = 0;
 yspd = 0;
 
 //Target Position
+goToTarget = true; //If the card should follow the target position
 targetX = x;
 targetY = y;
 
@@ -41,18 +42,14 @@ cardOffsetY = 0;
 #region --- Image ---
 
 //Ease Methods
-easeMethods = {
-    lerp : 0,
-    spring : 1
-};
-positionEaseMethod = easeMethods.lerp;
+positionEaseMethod = EASE_METHOD.LERP;
 
 //Scale
 scaleTargetX = 1;
 scaleTargetY = 1;
 scaleVelX = 0;
 scaleVelY = 0;
-scaleEaseMethod = easeMethods.lerp;
+scaleEaseMethod = EASE_METHOD.LERP;
 
 //Depth
 startDepth = depth;
@@ -79,9 +76,10 @@ shadowAlpha = 1;
 shadowTargetAlpha = 1; //This is not the actual alpha so it will always have the normal alpha a shadow has just multiplied with this value
 
 //Angle
+easeAngle = true;
 targetAngle = 0;
 angelVel = 0;
-angleEaseMethod = easeMethods.lerp;
+angleEaseMethod = EASE_METHOD.LERP;
 
 //3D Card
 card3dRot = 0;
@@ -190,3 +188,45 @@ attemptedGrab = function() {
 }
 
 #endregion
+
+
+
+curAnim = undefined;
+playAnim = function(_anim = [new cardAnim(0, "x", 1)]) {
+    
+    //Set Current Animation
+    curAnim = _anim;
+    
+    //Play Animation Function
+    var _play = function (_info = new cardAnim(0, "x", 1)) {
+        if variable_instance_exists(self.id, _info.targetVar) {
+            
+            //Get Og Variable
+            var _ogVarValue = variable_instance_get(self.id, _info.targetVar);
+            
+            //Change Variable Value
+            if _info.changeValue {
+                variable_instance_set(self.id, _info.targetVar, _info.value + _ogVarValue);
+            } else variable_instance_set(self.id, _info.targetVar, _info.value);
+            
+        } else debugAlert("Target variable does not exist", "Card animation player");
+        
+    }
+    
+    //Play Animation With Frame Delays
+    var _frame = 0;
+    for (var i = 0; i < array_length(_anim); i++) {
+        
+        //Get Animation
+        var _info = curAnim[i];
+        
+        //Play Animation
+        if _info.frameDelay == 0 and _frame == 0 {
+            _play(_info);
+        } else timeSourceCreate(_info.frameDelay + _frame, _play,[_info],time_source_units_frames);
+        
+        //Increase Frame
+        _frame += _info.frameDelay;
+        
+    }
+}

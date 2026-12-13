@@ -107,14 +107,16 @@ if followPlaced and !grabbed {
 }
 
 //Ease To Target Position
-if positionEaseMethod == easeMethods.lerp {
-    x = lerp_dt(x, targetX, global.debugMenu.cards.cardEaseValue);
-    y = lerp_dt(y, targetY, global.debugMenu.cards.cardEaseValue);
-} else {
-    xspd = spring(x, xspd, targetX, global.debugMenu.cards.cardSpringEaseValue, global.debugMenu.cards.cardSpringValue); //.5, .3
-    yspd = spring(y, yspd, targetY, global.debugMenu.cards.cardSpringEaseValue, global.debugMenu.cards.cardSpringValue);
-    x += xspd;
-    y += yspd;
+if goToTarget {
+    if positionEaseMethod == EASE_METHOD.LERP {
+        x = lerp_dt(x, targetX, global.debugMenu.cards.cardEaseValue);
+        y = lerp_dt(y, targetY, global.debugMenu.cards.cardEaseValue);
+    } else {
+        xspd = spring(x, xspd, targetX, global.debugMenu.cards.cardSpringEaseValue, global.debugMenu.cards.cardSpringValue); //.5, .3
+        yspd = spring(y, yspd, targetY, global.debugMenu.cards.cardSpringEaseValue, global.debugMenu.cards.cardSpringValue);
+        x += xspd;
+        y += yspd;
+    }
 }
 //xspd = spring(x, xspd, targetX, .5, .3);
 //yspd = spring(y, yspd, targetY, .5, .3);
@@ -206,15 +208,17 @@ if !grabbed {
 
 //Ease Angel Based On Velocity
 var _ang = clamp(targetAngle + (xprevious - x), -90, 90);
-if angleEaseMethod == easeMethods.lerp {
-    image_angle = lerp_dt(image_angle, _ang, global.debugMenu.cards.cardAngleEaseValue); //.3
-} else {
-    angelVel = spring(image_angle, angelVel, _ang, global.debugMenu.cards.cardAngleSpringEaseValue, global.debugMenu.cards.cardAngleSpringValue); //.6, .5
-    image_angle += angelVel;
+if easeAngle {
+    if angleEaseMethod == EASE_METHOD.LERP {
+        image_angle = lerp_dt(image_angle, _ang, global.debugMenu.cards.cardAngleEaseValue); //.3
+    } else {
+        angelVel = spring(image_angle, angelVel, _ang, global.debugMenu.cards.cardAngleSpringEaseValue, global.debugMenu.cards.cardAngleSpringValue); //.6, .5
+        image_angle += angelVel;
+    }
 }
-
+    
 //Ease Scale
-if scaleEaseMethod == easeMethods.lerp {
+if scaleEaseMethod == EASE_METHOD.LERP {
     image_xscale = lerp_dt(image_xscale, scaleTargetX, .3);
     image_yscale = lerp_dt(image_yscale, scaleTargetY, .3);
 } else {
@@ -231,5 +235,13 @@ shadowX = lerp_dt(shadowX, shadowTargetX + shadowOffsetX, .2);
 shadowY = lerp_dt(shadowY, shadowTargetY + shadowOffsetY, .2);
 shadowSize = lerp_dt(shadowSize, shadowTargetSize, .2);
 shadowAlpha = lerp_dt(shadowAlpha, shadowTargetAlpha, .3);
+
+#endregion
+
+
+#region --- Animation ---
+
+
+
 
 #endregion
