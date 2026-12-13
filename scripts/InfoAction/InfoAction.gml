@@ -126,22 +126,74 @@
 	
 	static Ghost = new createCardAction("Ghost", "Shoots a [aq]non physical[/] ghost that ignores [b]shields", sCardGhost, [1,5], 0, -10, CARDACT_GENRES.ATTACK);
 	Ghost.use = function(_card = oAttackCard, _targetEnemy = true) {
-		
+        instance_create_layer(_card.x, _card.y, "Attacks", oGhostAttack,{
+            targetEnemy : _targetEnemy,
+            value : _card.value,
+            card : _card
+        });
 	}
 	
 	static Taunt = new createCardAction("Taunt", "Taunt your enemy to gain a random amount of [o]combo[/] charge and steal a random amount from them", sCardTaunt, [1,4], 20, -10, CARDACT_GENRES.ATTACK);
 	Taunt.use = function(_card = oAttackCard, _targetEnemy = true) {
-		
+        instance_create_layer(_card.x, _card.y, "Attacks", oTaunt,{
+            targetEnemy : _targetEnemy,
+            value : _card.value,
+            card : _card
+        });
 	}
 	
 	static Steak = new createCardAction("Juicy Steak", "Increase [g]max health[/] by cards value", sCardSteak, [0,7], 30, -10, CARDACT_GENRES.HEAL);
 	Steak.use = function(_card = oAttackCard, _targetEnemy = true) {
-		
+        
+        //Juice
+        effectHealth(_card.x,_card.y,10,true,0,0,sprite_get_width(sCardBlank) + 40,sprite_get_height(sCardBlank));
+        _card.juice(false);
+        effectNumber(_card.x, _card.y, _card.value, "heal");
+        
+        //Increase Max Health
+        if _targetEnemy
+        {
+            global.playerMaxHp += _card.value;
+        } else global.enemyMaxHp += _card.value;
 	}
 	
 	static Silence = new createCardAction("Silence", "A chance to silence the the card in front of it[s][lg](The higher the value the higher the chance of silencing the card)", sCardSilence, [0,10], 30, 0, CARDACT_GENRES.DEFEND);
 	Silence.use = function(_card = oAttackCard, _targetEnemy = true) {
-		
+        //No Hit
+        if irandom_range(2,20) < min(_card.value,20)
+        {
+            effectTextSprite(_card.x,_targetEnemy ? _card.bbox_top : _card.bbox_bottom, sNope);
+            _card.setAnimCurve();
+            exit;
+        }
+        
+        //Juice
+        _card.juice(true,false,true);
+        _card.flashAlpha = .5;
+        
+        //Neglect Target Card
+        with oParCard
+        {
+            if cardPlacement == _card.cardPlacement and targetEnemy != _targetEnemy
+            {
+                shake = 1;
+                scaleTargetX = .9;
+                scaleTargetY = .9;
+                disabled = true;
+            }
+        }
+        
+        //Destroy Attacks
+        var _list = ds_list_create();
+        if collision_rectangle_list(x-10,0,x+10,room_height,oParAttacks,false,true,_list,true)
+        {
+            //Star
+            effectStar(ds_list_find_value(_list,0).x,ds_list_find_value(_list,0).y,5,false);
+            
+            //Destroy
+            instance_destroy(ds_list_find_value(_list,0));
+        }
+        ds_list_destroy(_list);
 	}
 	
 	static JerryCan = new createCardAction("Jerry Can", "All [o]fire effects[/] currently active create an [r]explosion[/] and get removed", sCardBlank, [4,9], 60, 0, CARDACT_GENRES.ATTACK);

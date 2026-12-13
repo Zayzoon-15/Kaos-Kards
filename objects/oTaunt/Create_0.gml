@@ -1,6 +1,11 @@
 //Inherit
 event_inherited();
 
+//Visual
+posBasedOnCard = true; //If The Attack Offset is Diffrent Based on The Target
+newYPos = [card.bbox_top - 50,card.bbox_bottom + 50]; //[targetEnemy,targetPlayer];
+if targetEnemy then y = newYPos[0] else y = newYPos[1]; //Update Position NOW
+
 //Info
 flipSprite = false;
 hitOthers = false;
@@ -9,7 +14,7 @@ hitOthers = false;
 setSize(2,2);
 
 //Fade
-TweenEasyFade(1,0,50,60,EaseLinear);
+TweenEasyFade(1,0,.8,1,EaseLinear);
 timeSourceCreate(110,function(){instance_destroy();},[],time_source_units_frames);
 
 //Give Stuff
@@ -21,13 +26,13 @@ if targetEnemy
     global.enemyComboMeter -= _stealValue;
     
     //Enemy Get Mad
-    oEnemyPhoto.anim.play("hurt");
+    if instance_exists(oEnemyPhoto) then oEnemyPhoto.anim.play("hurt");
 } else {
     global.playerComboMeter -= _stealValue;
     global.enemyComboMeter += _value;
     
     //Enemy Get Happy
-    oEnemyPhoto.anim.play("win");
+    if instance_exists(oEnemyPhoto) then oEnemyPhoto.anim.play("win");
 }
 
 //Sound

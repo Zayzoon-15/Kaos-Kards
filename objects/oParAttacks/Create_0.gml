@@ -7,6 +7,13 @@ flipBackwards = false; //If it should flip the sprite backwards so targeting ene
 posBasedOnCard = false; //If The Attack Offset is Diffrent Based on The Target
 newYPos = [card.bbox_top,card.bbox_bottom]; //[targetEnemy,targetPlayer];
 
+//Image
+scaleImage = false;
+scaleEase = .1;
+scaleX = image_xscale;
+scaleY = image_yscale;
+targetScale = image_xscale;
+
 //Stats
 hitOthers = false; //If It Should Damage Cards Directly
 currentlyDamaging = false; //If Currrently Damaging

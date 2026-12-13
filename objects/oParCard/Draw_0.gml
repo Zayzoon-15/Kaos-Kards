@@ -14,6 +14,11 @@ if drawShadow {
 //Draw Card
 drawCard3d(x + cardOffsetX + _shakeX, y + cardOffsetY + _shakeY, sprite_index, global.currentDeck.sprite, card3dRot, image_angle);
 
+//Draw Disabled
+if disabled {
+    drawCard3d(x + cardOffsetX + _shakeX, y + cardOffsetY + _shakeY, sprite_index, global.currentDeck.sprite, card3dRot, image_angle,CARD_THICKNESS,c_red,image_alpha*.2);
+    draw_sprite_ext(sCardDisable, 0, x + cardOffsetX + _shakeX, y + cardOffsetY + _shakeY, image_xscale, image_yscale, image_angle, c_white, image_alpha);
+}
 
 //Draw Flash
 shader_set(shFlash);
