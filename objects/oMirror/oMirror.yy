@@ -36,7 +36,10 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":null,
+  "spriteId":{
+    "name":"sShield",
+    "path":"sprites/sShield/sShield.yy",
+  },
   "spriteMaskId":null,
   "visible":true,
 }

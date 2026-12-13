@@ -22,7 +22,7 @@ if _collide
             if !other.reflected
             {
                 //Change Value
-				var _multiplier = other.card.value * .5;
+				var _multiplier = other.card.value * .3;
                 other.card.value += card.value*_multiplier;
                 other.card.value = clamp(other.card.value,1,99);
 				
@@ -30,14 +30,13 @@ if _collide
 				reflected();
 				
                 //Action
-                _action = card.card.info.action;
+                _action = card.info.use;
             }
         }
         
         with card
         {
-            var _args = array_concat([other.targetEnemy],card.info.extraArgs);
-            method_call(_action,_args);
+            method_call(_action,[self.id, targetEnemy]);
         }
         
         //Destroy Inst
@@ -50,8 +49,8 @@ if _collide
         } else hurtEnemy(value*.8);
         
         //Juice
-        card.cardJuice(true,false,true);
-        card.cardFlash(.5,c_white);
+        card.juice(true,false,true);
+        card.flashAlpha = .5;
         
         //Reflected
         reflected = true;

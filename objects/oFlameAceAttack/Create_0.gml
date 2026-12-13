@@ -9,6 +9,9 @@ posBasedOnCard = true;
 hitOthers = true;
 currentlyDamaging = true;
 
+//Juice
+card.juice(false);
+
 //Move
 moveToDir(13);
 

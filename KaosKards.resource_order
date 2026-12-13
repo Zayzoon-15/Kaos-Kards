@@ -197,7 +197,6 @@
     {"name":"oHug","order":6,"path":"objects/oHug/oHug.yy",},
     {"name":"oKaosManager","order":2,"path":"objects/oKaosManager/oKaosManager.yy",},
     {"name":"oKaosOverButton","order":1,"path":"objects/oKaosOverButton/oKaosOverButton.yy",},
-    {"name":"oLaserAttack_1","order":9,"path":"objects/oLaserAttack_1/oLaserAttack_1.yy",},
     {"name":"oLaserAttack","order":4,"path":"objects/oLaserAttack/oLaserAttack.yy",},
     {"name":"oMiniBossBtn","order":1,"path":"objects/oMiniBossBtn/oMiniBossBtn.yy",},
     {"name":"oMirror","order":5,"path":"objects/oMirror/oMirror.yy",},

@@ -3,7 +3,7 @@
 with other
 {
     //Hurt Effect
-    cardHurt(other.value,true);
+    hurt(other.value,true);
     
     //Nerf Card
     value -= other.value;

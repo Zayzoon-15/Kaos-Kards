@@ -1,3 +1,3 @@
 //Rotate
-rotateSpd += .3;
+rotateSpd += delta(.3);
 image_angle += rotateSpd * dir;

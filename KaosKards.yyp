@@ -349,7 +349,6 @@
     {"id":{"name":"oKaosExitButton","path":"objects/oKaosExitButton/oKaosExitButton.yy",},},
     {"id":{"name":"oKaosManager","path":"objects/oKaosManager/oKaosManager.yy",},},
     {"id":{"name":"oKaosOverButton","path":"objects/oKaosOverButton/oKaosOverButton.yy",},},
-    {"id":{"name":"oLaserAttack_1","path":"objects/oLaserAttack_1/oLaserAttack_1.yy",},},
     {"id":{"name":"oLaserAttack","path":"objects/oLaserAttack/oLaserAttack.yy",},},
     {"id":{"name":"oMiniBossAlert","path":"objects/oMiniBossAlert/oMiniBossAlert.yy",},},
     {"id":{"name":"oMiniBossBtn","path":"objects/oMiniBossBtn/oMiniBossBtn.yy",},},

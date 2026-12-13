@@ -81,22 +81,47 @@
 	
 	static Punch = new createCardAction("Punch", "Punches your enemy in the flipping face", sCardPunch, [1,6], -20, -10, CARDACT_GENRES.ATTACK);
 	Punch.use = function(_card = oAttackCard, _targetEnemy = true) {
-		
+        instance_create_layer(_card.x, _card.y, "Attacks", oFistAttack,{
+            targetEnemy : _targetEnemy,
+            value : _card.value,
+            card : _card,
+        });
 	}
 	
 	static FlaminAce = new createCardAction("Flamin' Ace", "Burns your enemy alive", sCardFlaminAce, [1,4], 20, 0, CARDACT_GENRES.ATTACK);
 	FlaminAce.use = function(_card = oAttackCard, _targetEnemy = true) {
-		
+        instance_create_layer(_card.x, _card.y, "Attacks", oFlameAceAttack,{
+            targetEnemy : _targetEnemy,
+            value : _card.value,
+            card : _card
+        });
 	}
 	
 	static Poison = new createCardAction("Poison", "Poisons your enemy for a random period of time", sCardPoison, [1,4], 0, 10, CARDACT_GENRES.ATTACK);
 	Poison.use = function(_card = oAttackCard, _targetEnemy = true) {
-		
+        //Juice
+        _card.juice(false);
+        
+        //Apply Poison
+        attackEffectAdd(effectInfo.poison,_card.value*.7,_targetEnemy);
+        
+        //Get Current Temp Health
+        var _tempHp = _targetEnemy ? global.enemyTempHp : global.playerTempHp
+        
+        //Play Voice If Not Blocked
+        if _tempHp <= 0
+        {
+            audioPlayVoice([voiceInfo.poisonInfect,voiceInfo.poisonShip,voiceInfo.poisonSizz],false,3);
+        }
 	}
 	
 	static Mirror = new createCardAction("Mirror", "Reflects any [aq]physical[/] attacks attacking the card but you take some damage as well[s][lg](The range changes how much more damage the attack does)", sCardMirror, [0,2], 30, -20, CARDACT_GENRES.DEFEND);
 	Mirror.use = function(_card = oAttackCard, _targetEnemy = true) {
-		
+        instance_create_layer(_card.x, _card.y, "Attacks" ,oMirror,{
+            value : _card.value,
+            card : _card,
+            targetEnemy : _targetEnemy
+        });
 	}
 	
 	static Ghost = new createCardAction("Ghost", "Shoots a [aq]non physical[/] ghost that ignores [b]shields", sCardGhost, [1,5], 0, -10, CARDACT_GENRES.ATTACK);

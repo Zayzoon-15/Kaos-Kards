@@ -13,4 +13,4 @@ reflected = false;
 setSize(.3,.3);
 
 //Destroy
-alarm[1] = 120;
+d_alarm[1] = 120;
