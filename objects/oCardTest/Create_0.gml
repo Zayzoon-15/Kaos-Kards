@@ -51,6 +51,27 @@ juice = function(_stars = true,_starSound = false,_angle = true,_angleAmount = [
 	}
 }
 
+/// @desc The card hurt effect
+/// @param {real} _value The damage amount
+/// @param {real} [_starAmount] The star amount
+hurt = function(_value, _starAmount = 5)
+{
+    //Shake
+    shake += 25;
+    
+    //Scale
+    setSize(1.2,1.2);
+    
+    //Number Effect
+    effectNumber(x,y,-_value,"damage");
+    
+    //Stars
+    if _starAmount > 0
+    {
+        effectStar(x,y,_starAmount,false,20,25);
+    }
+}
+
 /// @desc Sets up the cards animation curve and plays it
 /// @param {string} [_targetVar] ["x"] The varibale to be effected by the animation curve
 /// @param {real} [_time] [.2] The time the animation lasts in seconds

@@ -2,14 +2,14 @@
 event_inherited();
 
 //Shadow
-drawShadow = false;
+drawShadow = true;
 
 //Get Direction
 dir = choose(-1,1);
 
 //Move Up
-vspeed = -random_range(6,9);
-gravity = .5;
+d_vspeed = -random_range(6,9);
+d_gravity = .5;
 
 //Spin
 spinSpd = random_range(1,5)*dir;

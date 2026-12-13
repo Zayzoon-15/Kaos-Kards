@@ -62,12 +62,21 @@
 	
 	static Bread = new createCardAction("Bread", "Shoots a 3 slices of bread at the enemy", sCardBread, [1,6], -20, 10, CARDACT_GENRES.ATTACK);
 	Bread.use = function(_card = oAttackCard, _targetEnemy = true) {
-		
+        instance_create_layer(_card.x, _card.y, "Attacks", oBreadAttack,{
+            targetEnemy : _targetEnemy,
+            value : _card.value,
+            breadId : 1,
+            card : _card
+        });
 	}
 	
 	static Laser = new createCardAction("Giant F**King Laser", "Shoots a giant f**king laser at the enemy", sCardLaser, [1,6], 20, 20, CARDACT_GENRES.ATTACK);
 	Laser.use = function(_card = oAttackCard, _targetEnemy = true) {
-		
+        instance_create_layer(_card.x, _card.y, "Attacks", oLaserAttack,{
+            targetEnemy : _targetEnemy,
+            value : _card.value,
+            card : _card,
+        });
 	}
 	
 	static Punch = new createCardAction("Punch", "Punches your enemy in the flipping face", sCardPunch, [1,6], -20, -10, CARDACT_GENRES.ATTACK);

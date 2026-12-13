@@ -27,6 +27,8 @@ hurtEffect = function(_x = x,_y = y,_starAmount = 5)
         
         //Stars
         if _starAmount > 0 then effectStar(_x,_y,_starAmount,false,20,25);
+    } else if _card.id != card.id {
+        _card.hurt(value, _starAmount);
     }
 }
 
@@ -70,8 +72,8 @@ moveToDir = function(_speed = 13,_setAngle = true,_dir = undefined)
 //Change This One
 action = function()
 {
-    hurtEffect();
     damageTarget();
+    hurtEffect();
 }
 
 //Happens When The Attack Is Reflected
