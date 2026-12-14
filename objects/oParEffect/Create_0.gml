@@ -18,6 +18,11 @@ scaleTargetY = image_yscale;
 scaleVelX = 0;
 scaleVelY = 0;
 
+//Image
+chooseRandomImage = function() {
+    image_index = irandom_range(0, image_number-1);
+}
+
 //Shake
 shake = 0;
 targetShake = 0;

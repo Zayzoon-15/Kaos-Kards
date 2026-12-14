@@ -198,12 +198,85 @@
 	
 	static JerryCan = new createCardAction("Jerry Can", "All [o]fire effects[/] currently active create an [r]explosion[/] and get removed", sCardBlank, [4,9], 60, 0, CARDACT_GENRES.ATTACK);
 	JerryCan.use = function(_card = oAttackCard, _targetEnemy = true) {
-		
+        //Get Effects
+        var _didDamage = false;
+        with oAttackEffect
+        {
+            if info == effectInfo.fire
+            {
+                //Set Did Damage
+                _didDamage = true;
+                
+                //Get Value
+                var _value = value * (_card.value*2);
+                
+                //Hurt Target
+                if _targetEnemy
+                {
+                    hurtEnemy(_value);
+                } else hurtPlayer(_value);
+                
+                //Remove Effect
+                alarm[0] = -1;
+                alarm[1] = 1;
+            }
+        }
+        
+        //Did Damage
+        if _didDamage
+        {
+            //Explode Health Bar
+            with oHealthBar
+            {
+                for (var i = 0; i < 5; i++) {
+                    var _x = 0;
+                    var _y = 0;
+                    
+                    if target == "Player" and !_targetEnemy
+                    {
+                        _x = (_card.bbox_right-75) - 60*i;
+                        _y = _card.y + irandom_range(-15,15);
+                        effectExplosion(_x,_y,false);
+                    }
+                    
+                    if target == "Enemy" and _targetEnemy
+                    {
+                        _x = (_card.bbox_left+75) + 60*i;
+                        _y = _card.y + irandom_range(-15,15);
+                        effectExplosion(_x,_y,false);
+                    }
+                    
+                }
+            }
+            
+            //Juice
+            _card.juice(true);
+            
+        } else {
+        	effectTextSprite(x,_targetEnemy ? _card.bbox_top : _card.bbox_bottom,sNope);
+            _card.setAnimCurve();
+        }
 	}
 	
 	static Bodyslam = new createCardAction("Body Slam", "Turn a percentage of your [b]shield[/] into [r]damage[/]", sCardShield, [35,65], 60, 20, CARDACT_GENRES.ATTACK);
 	Bodyslam.use = function(_card = oAttackCard, _targetEnemy = true) {
-		
+        
+        //Get Value
+        var _percentage = _card.value/100;
+        var _value = _targetEnemy ? global.playerTempHp*_percentage : global.enemyTempHp*_percentage;
+        _value = floor(_value);
+        
+        //Remove Temp Hp
+        attackEffectReduce(NaN,_value,!_targetEnemy);
+        
+        //Hurt Target
+        if _targetEnemy
+        {
+            hurtEnemy(_value);
+        } else hurtPlayer(_value);
+        
+        //Juice
+        _card.shake = 5;
 	}
 	
 	static Fiary = new createCardAction("Fairy Bottle", "bottle", sCardBlank, [1,7], 0, 60, CARDACT_GENRES.DEFEND);
@@ -213,12 +286,45 @@
 	
 	static Burger = new createCardAction("Burger", "[g]Heals[/] you a great amount but the amount it [g]heals[/] [o]decreases[/] every use[s][lg](The healing can go negative, damaging you)", sCardBurger, [10,20], 30, -10, CARDACT_GENRES.HEAL);
 	Burger.use = function(_card = oAttackCard, _targetEnemy = true) {
-		
+        //Buff Value
+    	var _value = _card.value*1.2;
+    
+        //Change Value Based On Uses
+        var _targetArray = _targetEnemy ? "Player ": "Enemy";
+        _value -= _card.value*.3 * checkCardUses(_card.info.name, _targetArray);
+    	
+        
+        //Juice
+        _card.juice(false);
+        effectHealth(_card.x,_card.y,10,true,10,25,sprite_get_width(sCardBlank),sprite_get_height(sCardBlank));
+        effectNumber(_card.x, _card.y, _value, "heal");
+        
+        //Give Health
+        if _value >= 0
+        {
+            if _targetEnemy
+            {
+                healPlayer(_value);
+            } else healEnemy(_value);
+        } else {
+            if _targetEnemy
+            {
+                hurtPlayer(abs(_value));
+            } else hurtEnemy(abs(_value));
+        }
+    
+        
+        //Play Voice
+        audioPlayVoice([voiceInfo.healAnymore,voiceInfo.healMid],false,3);
 	}
 	
 	static Reckless = new createCardAction("Reckless Attack", "Deal high damage to the enemy, but take a small amount of recoil damage", sCardPunch, [5,9], 50, 50, CARDACT_GENRES.ATTACK);
 	Reckless.use = function(_card = oAttackCard, _targetEnemy = true) {
-		
+        instance_create_layer(_card.x,_card.y,"Attacks",oReckless,{
+            targetEnemy : _targetEnemy,
+            value : _card.value,
+            card : _card,
+        });
 	}
 	
 }

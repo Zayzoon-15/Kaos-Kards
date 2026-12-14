@@ -37,8 +37,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"sShield",
-    "path":"sprites/sShield/sShield.yy",
+    "name":"sMirror",
+    "path":"sprites/sMirror/sMirror.yy",
   },
   "spriteMaskId":null,
   "visible":true,

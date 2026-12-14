@@ -9,10 +9,13 @@ newYPos = [card.bbox_top,card.bbox_bottom]; //[targetEnemy,targetPlayer];
 
 //Image
 scaleImage = false;
-scaleEase = .1;
-scaleX = image_xscale;
-scaleY = image_yscale;
-targetScale = image_xscale;
+scaleEase = .3;
+scaleSpring = new Vector2(.5, .5);
+scaleEaseMethod = EASE_METHOD.LERP;
+scaleTargetX = image_xscale;
+scaleTargetY = image_yscale;
+scaleVelX = 0;
+scaleVelY = 0;
 
 //Stats
 hitOthers = false; //If It Should Damage Cards Directly
