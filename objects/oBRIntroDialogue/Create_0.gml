@@ -96,7 +96,7 @@ skipVariants = [
     {
         sound: voBRSkip6,
         lines: [
-            [ [0.08,"no"],[0.34,"[slant]you[/slant]"],[0.55,"[shake]shut[/]"],[0.72,"[shake]up[/]"] ],
+            [ [0.08,"no"],[0.34,"you"],[0.55,"[shake]shut[/]"],[0.72,"[shake]up[/]"] ],
         ]
     },
     {
