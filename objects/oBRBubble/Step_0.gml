@@ -1,30 +1,23 @@
-//Move To Speaker
 x = oBRSpeaker.x + 11;
 y = oBRSpeaker.y;
 
-//Make Characters Show
-textShow = string_copy(text,0,textChars);
-textChars += .3;
-
-//Shrink Text
-while string_height_ext(textShow,20,maxWidth/textScale) * textScale >= maxHieght {
-	textScale -= .01;
+//Typing (only for words marked as typed)
+if (typing && textChars < targetChars) {
+    textChars = min(textChars + typeSpeed, targetChars);
 }
 
+if (element != undefined) element.reveal(floor(textChars));
+
+//Box Animation
+image_index += 0.5;
+if (image_index >= image_number) image_index = 0;
+
 //Finish Talking
-if string_length(textShow) >= string_length(text)
-{
-    //Go Away
-    finishFrames ++;
-    if finishFrames >= 60 and !goAway
-    {
-        //Set Go Away
+if (!keepOpen && string_length(text) > 0 && floor(textChars) >= string_length(text)) {
+    finishFrames++;
+    if (finishFrames >= 60 && !goAway) {
         goAway = true;
-        
-        //Animation
         TweenEasyFade(1,0,0,20,EaseLinear);
-        
-        //Destory
         timeSourceCreate(20,instance_destroy,[self.id],time_source_units_frames);
     }
 }
