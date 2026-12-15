@@ -9,7 +9,7 @@ if (typing && textChars < targetChars) {
 if (element != undefined) element.reveal(floor(textChars));
 
 //Box Animation
-image_index += 0.5;
+image_index += 0.2;
 if (image_index >= image_number) image_index = 0;
 
 //Finish Talking

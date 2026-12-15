@@ -40,11 +40,13 @@ setLine = function(_words) {
 	textSetup(fonts.BRSpeaker, fa_left, fa_top, c_white, 1);
 	var _font = font_get_name(draw_get_font());    // get font name
 	drawReset();
+	
+	scribble_glyph_set(_font, all, SCRIBBLE_GLYPH.SEPARATION, 15, false)
 
 	element = scribble(text)
 		.starting_format(_font, c_black)
-		.align(fa_left, fa_center)
-		.fit_to_box(maxWidth - 30, maxHieght)
+		.align(fa_center, fa_center)
+		.fit_to_box(maxWidth - 40, maxHieght - 12)
 		.reveal(0);
 }
 
@@ -54,6 +56,4 @@ revealWord = function(_i, _typed) {
     typing = _typed;
     if (!_typed) textChars = targetChars;
     element.reveal(floor(textChars));
-    image_index = 0;
-    boxAnim = true;
 }

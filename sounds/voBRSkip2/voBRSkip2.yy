@@ -10,7 +10,7 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":3.0714285,
+  "duration":5.607143,
   "exportDir":"",
   "name":"voBRSkip2",
   "parent":{

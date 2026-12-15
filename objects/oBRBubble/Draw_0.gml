@@ -13,7 +13,7 @@ switch floor(image_index) {
 //Draw Text
 if (element != undefined) {
     element.blend(c_white, image_alpha)
-           .draw(bbox_left + 14 + textOffset.x, bbox_top + 24 + textOffset.y);
+           .draw(bbox_left + 66 + textOffset.x, bbox_top + 28 + textOffset.y);
 }
 
 //Reset
