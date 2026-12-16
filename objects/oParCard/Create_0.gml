@@ -51,6 +51,11 @@ scaleVelX = 0;
 scaleVelY = 0;
 scaleEaseMethod = EASE_METHOD.LERP;
 
+//Draw Vars
+drawXScale = 1; //The xscale used to see if the card is flipped
+drawShakeX = 0; //The shake of the card on the x scale
+drawShakeY = 0; //The shake of the card on the y scale
+
 //Depth
 startDepth = depth;
 
@@ -88,6 +93,7 @@ card3dTween = noone;
 
 //Depth
 depthChange = 10; //How much the depth changes when grabbed based on its original depth
+depthHoverChange = 0; //How much the depth changes when hovered
 depthBasedOnId = true; //If it should change its depth based on the cardId *Used for in hand cards*
 ogLayer = layer;
 
@@ -127,6 +133,54 @@ grabOffsetX = 0;
 grabOffsetY = 0;
 grabTime = 0; //How much time the player is holding the card before grabbing
 grabTargetTime = 0; //How much time the player has to hold in order to grab the card
+
+#endregion
+
+
+#region --- Animations ---
+
+curAnim = undefined;
+
+/// @desc Plays the given animation for the card
+/// @param {array<struct.cardanim>} [_anim] [new cardAnim(0, "x", 1)] An array that holds the animations used
+playAnim = function(_anim = [new cardAnim(0, "x", 1)]) {
+    
+    //Set Current Animation
+    curAnim = _anim;
+    
+    //Play Animation Function
+    var _play = function (_info = new cardAnim(0, "x", 1)) {
+        if variable_instance_exists(self.id, _info.targetVar) {
+            
+            //Get Og Variable
+            var _ogVarValue = variable_instance_get(self.id, _info.targetVar);
+            
+            //Change Variable Value
+            if _info.changeValue {
+                variable_instance_set(self.id, _info.targetVar, _info.value + _ogVarValue);
+            } else variable_instance_set(self.id, _info.targetVar, _info.value);
+            
+        } else debugAlert("Target variable does not exist", "Card animation player");
+        
+    }
+    
+    //Play Animation With Frame Delays
+    var _frame = 0;
+    for (var i = 0; i < array_length(_anim); i++) {
+        
+        //Get Animation
+        var _info = curAnim[i];
+        
+        //Play Animation
+        if _info.frameDelay == 0 and _frame == 0 {
+            _play(_info);
+        } else timeSourceCreate(_info.frameDelay + _frame, _play,[_info],time_source_units_frames);
+        
+        //Increase Frame
+        _frame += _info.frameDelay;
+        
+    }
+}
 
 #endregion
 
@@ -190,44 +244,3 @@ attemptedGrab = function() {
 
 #endregion
 
-
-
-curAnim = undefined;
-playAnim = function(_anim = [new cardAnim(0, "x", 1)]) {
-    
-    //Set Current Animation
-    curAnim = _anim;
-    
-    //Play Animation Function
-    var _play = function (_info = new cardAnim(0, "x", 1)) {
-        if variable_instance_exists(self.id, _info.targetVar) {
-            
-            //Get Og Variable
-            var _ogVarValue = variable_instance_get(self.id, _info.targetVar);
-            
-            //Change Variable Value
-            if _info.changeValue {
-                variable_instance_set(self.id, _info.targetVar, _info.value + _ogVarValue);
-            } else variable_instance_set(self.id, _info.targetVar, _info.value);
-            
-        } else debugAlert("Target variable does not exist", "Card animation player");
-        
-    }
-    
-    //Play Animation With Frame Delays
-    var _frame = 0;
-    for (var i = 0; i < array_length(_anim); i++) {
-        
-        //Get Animation
-        var _info = curAnim[i];
-        
-        //Play Animation
-        if _info.frameDelay == 0 and _frame == 0 {
-            _play(_info);
-        } else timeSourceCreate(_info.frameDelay + _frame, _play,[_info],time_source_units_frames);
-        
-        //Increase Frame
-        _frame += _info.frameDelay;
-        
-    }
-}

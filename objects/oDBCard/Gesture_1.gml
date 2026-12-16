@@ -1,7 +1,7 @@
 ///@desc Favorite Mobile
 
 //Checks
-if (instance_place(x,y,oDBCard) and !grabbed) or !canGrab or !global.mobile then exit;
+if (instance_place(x,y,oDBCard) and !grabbed) or !hoverable or !global.mobile then exit;
 
 //Juice
 image_xscale += .2;

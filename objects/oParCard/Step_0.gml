@@ -181,7 +181,10 @@ if !grabbed {
     maxShadow = baseMaxShadow;
 	
 	//Depth
-    depth = depthBasedOnId ? startDepth - cardId : startDepth;
+    if depthBasedOnId {
+        depth = (startDepth - (hover ? depthHoverChange : 0)) - cardId;
+    } else depth = startDepth - (hover ? depthHoverChange : 0);
+    
 	
 } else { //Grab Effect
 	

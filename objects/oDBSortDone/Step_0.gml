@@ -12,10 +12,10 @@ if touchingMouse()
     if mouse_check_button_released(mb_left) and pressed
     {
         //Animate
-        with oDBSort {TweenEasyScale(1,1,0,0,0,10,EaseInBackSoft);}
-        with oDBSortDropDown {TweenEasyFade(1,0,0,10,EaseOutCubic);}
-        with oDBSortArrow {TweenEasyFade(1,0,0,10,EaseOutCubic);}
-        TweenEasyFade(1,0,0,10,EaseOutCubic);
+        with oDBSort {TweenEasyScale(1,1,0,0,0,.16,EaseInBackSoft);}
+        with oDBSortDropDown {TweenEasyFade(1,0,0,.16,EaseOutCubic);}
+        with oDBSortArrow {TweenEasyFade(1,0,0,.16,EaseOutCubic);}
+        TweenEasyFade(1,0,0,.16,EaseOutCubic);
         
         //Set Pressed
         pressed = false;

@@ -19,4 +19,4 @@ distX = x - oDBSort.x;
 distY = y - oDBSort.bbox_bottom;
 
 //Fade
-TweenEasyFade(0,1,0,8,EaseInCubic);
+TweenEasyFade(0,1,0,.13,EaseInCubic);

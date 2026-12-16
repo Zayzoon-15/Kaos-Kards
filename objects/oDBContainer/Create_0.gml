@@ -28,7 +28,7 @@ sorting = {
             }
             
             //Change By Placement Id
-            return _next.placementId - _current.placementId;
+            return _current.placementId - _next.placementId;
         },
         
         descend : function(_current, _next)
@@ -127,19 +127,19 @@ createCards = function(_sortFunc = currentSort,_types = currentType)
     var _rowId = 0;
     
     //Get Target Types
-    var _allCards = array_concat(variable_struct_get_names(actionCards),variable_struct_get_names(diceCards),variable_struct_get_names(kaosCards));
+    var _allCards = cardsGetNames("all");
     switch (_types) {
         
     	case types.action:
-            _allCards = variable_struct_get_names(actionCards);
+            _allCards = cardsGetNames(CardsAction);
         break;
     
     	case types.dice:
-            _allCards = variable_struct_get_names(diceCards);
+            _allCards = cardsGetNames(CardsDice);
         break;
     
     	case types.kaos:
-            _allCards = variable_struct_get_names(kaosCards);
+            _allCards = cardsGetNames(CardsKaos);
         break;
     
         case types.favs:
@@ -147,9 +147,9 @@ createCards = function(_sortFunc = currentSort,_types = currentType)
             for (var i = 0; i < array_length(_allCards); i++) {
                 //Get Card
                 var _info = undefined;
-                if struct_exists(actionCards,_allCards[i]) then _info = struct_get_variable(actionCards,_allCards[i]);
-                if struct_exists(diceCards,_allCards[i]) then _info = struct_get_variable(diceCards,_allCards[i]);
-                if struct_exists(kaosCards,_allCards[i]) then _info = struct_get_variable(kaosCards,_allCards[i]);
+                if struct_exists(static_get(CardsAction),_allCards[i]) then _info = struct_get_variable(static_get(CardsAction),_allCards[i]);
+                if struct_exists(static_get(CardsDice),_allCards[i]) then _info = struct_get_variable(static_get(CardsDice),_allCards[i]);
+                if struct_exists(static_get(CardsKaos),_allCards[i]) then _info = struct_get_variable(static_get(CardsKaos),_allCards[i]);
                 
                 if array_contains(global.favCards,_info)
                 {
@@ -160,22 +160,24 @@ createCards = function(_sortFunc = currentSort,_types = currentType)
         break;
     }
     
+    print(_allCards);
+    
     //Remove Cards That Are Not In Full Deck
-    var _fullDeck = [];
-    for (var i = 0; i < array_length(_allCards); i++) {
-        //Get Card
-        var _info = undefined;
-        if struct_exists(actionCards,_allCards[i]) then _info = struct_get_variable(actionCards,_allCards[i]);
-        if struct_exists(diceCards,_allCards[i]) then _info = struct_get_variable(diceCards,_allCards[i]);
-        if struct_exists(kaosCards,_allCards[i]) then _info = struct_get_variable(kaosCards,_allCards[i]);
-        
-        //Remove Card
-        if array_contains(global.playerFullDeck,_info)
-        {
-            array_push(_fullDeck,_allCards[i]);
-        }
-    }
-    _allCards = _fullDeck;
+    //var _fullDeck = [];
+    //for (var i = 0; i < array_length(_allCards); i++) {
+        ////Get Card
+        //var _info = undefined;
+        //if struct_exists(CardsAction,_allCards[i]) then _info = struct_get_variable(CardsAction,_allCards[i]);
+        //if struct_exists(CardsDice,_allCards[i]) then _info = struct_get_variable(CardsDice,_allCards[i]);
+        //if struct_exists(CardsKaos,_allCards[i]) then _info = struct_get_variable(CardsKaos,_allCards[i]);
+        //
+        ////Remove Card
+        //if array_contains(global.playerFullDeck,_info)
+        //{
+            //array_push(_fullDeck,_allCards[i]);
+        //}
+    //}
+    //_allCards = _fullDeck;
 
     //Get Cards
     var _cards = [];
@@ -183,9 +185,9 @@ createCards = function(_sortFunc = currentSort,_types = currentType)
         
         //Get Card
         var _info = undefined;
-        if struct_exists(actionCards,_allCards[i]) then _info = struct_get_variable(actionCards,_allCards[i]);
-        if struct_exists(diceCards,_allCards[i]) then _info = struct_get_variable(diceCards,_allCards[i]);
-        if struct_exists(kaosCards,_allCards[i]) then _info = struct_get_variable(kaosCards,_allCards[i]);
+        if struct_exists(static_get(CardsAction),_allCards[i]) then _info = struct_get_variable(static_get(CardsAction),_allCards[i]);
+        if struct_exists(static_get(CardsDice),_allCards[i]) then _info = struct_get_variable(static_get(CardsDice),_allCards[i]);
+        if struct_exists(static_get(CardsKaos),_allCards[i]) then _info = struct_get_variable(static_get(CardsKaos),_allCards[i]);
         
         //Get Searched Cards
         var _addCard = true;

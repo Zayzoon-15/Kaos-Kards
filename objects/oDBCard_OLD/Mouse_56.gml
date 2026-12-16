@@ -16,7 +16,7 @@ if grabbed
     {
         //Get Touching Instances
         var _list = ds_list_create();
-        instance_place_list(x,y,oDBCard,_list,true);
+        instance_place_list(x,y,oDBCard_OLD,_list,true);
         
         //Get Closest Instance
         var _closest = noone, _dist = infinity;

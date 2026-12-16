@@ -6,7 +6,7 @@
 	
 	
 	
-	static Heal = new createCardAction("Health Pack", "[g]Heals[/g] you depending on cards value", sCardHeal, [1,12], 30, -10, CARDACT_GENRES.HEAL);
+	static Heal = new createCardAction("Health Pack", "[g]Heals[/] you depending on cards value", sCardHeal, [1,12], 30, -10, CARDACT_GENRES.HEAL);
 	Heal.use = function(_card = oCardTest, _targetEnemy = true) {
         
 		//Buff Heal Value
@@ -279,7 +279,7 @@
         _card.shake = 5;
 	}
 	
-	static Fiary = new createCardAction("Fairy Bottle", "bottle", sCardBlank, [1,7], 0, 60, CARDACT_GENRES.DEFEND);
+	static Fiary = new createCardAction("Fairy Bottle", "bottle", sCardBlank, [1,7], 0, 60, CARDACT_GENRES.HEAL);
 	Fiary.use = function(_card = oAttackCard, _targetEnemy = true) {
 		
 	}
