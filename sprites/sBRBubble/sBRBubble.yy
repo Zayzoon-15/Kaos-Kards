@@ -47,8 +47,8 @@
   },
   "origin":9,
   "parent":{
-    "name":"Elements",
-    "path":"folders/Sprites/Game/BreakRoom/Elements.yy",
+    "name":"Ui",
+    "path":"folders/Sprites/Game/BreakRoom/Ui.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

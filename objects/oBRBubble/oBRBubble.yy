@@ -10,8 +10,8 @@
   "name":"oBRBubble",
   "overriddenProperties":[],
   "parent":{
-    "name":"Elements",
-    "path":"folders/Objects/Game/BreakRoom/Elements.yy",
+    "name":"Ui",
+    "path":"folders/Objects/Game/BreakRoom/Ui.yy",
   },
   "parentObjectId":null,
   "persistent":false,
