@@ -18,7 +18,6 @@ if instance_exists(oDBContainer)
 //Set Can Grab
 hoverable = !instance_exists(oDBSort) and cardVisible and !oDeckBuilder.transition;
 
-
 //Mark As Favorite
 if (grabbed or (hoverable and !global.holdingCard)) and touchingMouse() and keyCheckPressed(global.keyFav)
 {
@@ -42,5 +41,22 @@ if (grabbed or (hoverable and !global.holdingCard)) and touchingMouse() and keyC
     } 
 }
 
+//Insert Hole
+if grabbed and place_meeting(x,y,oDBInsertHole) {
+    shake = 1;
+    targetAngle = room == rDeckBuilder1 ? 90 : -90;
+} else {
+    shake = 0;
+    targetAngle = 0;
+}
+
+//Order In Deck
+if room == rDeckBuilder1
+{
+    var _leftEdge = (maxRow - 1)*(gap.x/2);
+    placedX = startPos.x - _leftEdge + (rowId * gap.x);
+    ystart = startPos.y + (row * gap.y);
+}
+
 //Scroll
-targetY = placedY + scrollOffset;
+placedY = ystart + scrollOffset;

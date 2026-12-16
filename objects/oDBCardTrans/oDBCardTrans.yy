@@ -14,7 +14,10 @@
     "name":"Deck Builder",
     "path":"folders/Objects/Ui/Deck Builder.yy",
   },
-  "parentObjectId":null,
+  "parentObjectId":{
+    "name":"oDeltaObject",
+    "path":"objects/oDeltaObject/oDeltaObject.yy",
+  },
   "persistent":false,
   "physicsAngularDamping":0.1,
   "physicsDensity":0.5,

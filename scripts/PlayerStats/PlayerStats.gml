@@ -30,8 +30,8 @@ playerDeck = [
 ];
 
 //Set Full Deck
-global.playerFullDeck = playerDeck;
-global.playerSeenCards = playerDeck;
+global.playerFullDeck = array_concat(playerDeck,[]);
+global.playerSeenCards = array_concat(playerDeck,[]);
 
 //Stats
 global.maxHandSize = 6;

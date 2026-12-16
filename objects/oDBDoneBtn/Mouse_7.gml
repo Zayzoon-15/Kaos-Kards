@@ -6,7 +6,7 @@ if canPress and pressed
     if _room == rBreakRoom
     {
         transStart(rBreakRoom);
-    } else {
+    } else if variable_global_exists("DBSavedRoom") {
     	transStart(_room,oTransSticker);
-    }
+    } else transStart(rTourneySelector,oTransSticker);
 }

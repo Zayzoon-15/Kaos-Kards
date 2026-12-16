@@ -1,7 +1,10 @@
+//Set Text
+draw_set_font(fnDebug);
+var _title = extraNum > 1 ? $"{alertTitle} {extraNum}x" : alertTitle;
+
 //Increase Size Of Width If Text Is Too Long
-if string_width(alertText) + 15 > width {
-    width = string_width(alertText) + 15;
-}
+if string_width(alertText) + 15 > width then width = string_width(alertText) + 15;
+if string_width(_title) + 15 > width then width = string_width(_title) + 15;
 
 //Set Alert Position
 //Draw it from its position outward
@@ -15,7 +18,6 @@ drawRectOutlined(_x1, _y1, _x2, _y2, 5, 1, c_black, c_white, .6 * image_alpha, i
 
 //Draw Alert Text
 textSetup(fnDebug, fa_left, fa_middle, c_white, image_alpha);
-var _title = extraNum > 1 ? $"{alertTitle} {extraNum}x" : alertTitle;
 if _title != "" { //Draw Alert With A Title
     
     //Draw Text

@@ -83,6 +83,7 @@ removeCard = function()
         }
         
         //Put In Deck
+        debugAlert("Added To Deck","Deck Builder Card OLD");
         array_push(playerDeck,info);
         global.deckCardAmount ++;
         
