@@ -7,12 +7,33 @@ function CardsKaos() {
 	
 	static Discard = new createCardKaos("Clean Up", "Cleans the discard bin for all players", sCardDiscard);
 	Discard.use = function(_card = oAttackCard, _targetEnemy = false) {
-		
+        
+        //Show Message
+    	createAlertMessage("Discard Bin Cleaned Up");
+    	
+    	//Juice
+    	_card.juice(true,true);
+    	
+    	//Double Values
+    	global.discards = 0;
+        
+        //Finish
+        timeSourceCreate(1.5,eventKaosCardDone);
 	}
 	
 	static Handy = new createCardKaos("Handy", "Increases everyones hand size by 1", sCardHandy, 4);
 	Handy.use = function(_card = oAttackCard, _targetEnemy = false) {
-		
+        //Show Message
+    	createAlertMessage("Hand Size Increased");
+    	
+    	//Juice
+    	_card.juice(true,true);
+    	
+    	//Double Values
+    	global.handsize += 1;
+        
+        //Finish
+        timeSourceCreate(1.5,eventKaosCardDone);
 	}
 	
 	static High = new createCardKaos("Inflation","",sCardHigh);
@@ -28,11 +49,52 @@ function CardsKaos() {
 	}
 	High.use = function(_card = oAttackCard, _targetEnemy = false) {
 		
+        //Get Value
+    	var _value = 1.1;
+        repeat checkCardUses("Inflation","All") {
+        	_value += .1;
+        }
+    	
+    	//Show Message
+    	createAlertMessage($"All Values Multiplied By {string_format(_value,0,1)}");
+    	
+    	//Juice
+    	_card.juice(true,true);
+    	
+    	//Increase Value
+    	global.valueMult = _value;
+        
+        //Finish
+        timeSourceCreate(1.5,eventKaosCardDone);
+        
 	}
 	
 	static Swap = new createCardKaos("Swap", "Swaps both the players hands", sCardSwap);
 	Swap.use = function(_card = oAttackCard, _targetEnemy = false) {
-		
+        
+        //Show Message
+    	createAlertMessage("All Cards Swapped");
+    	
+    	//Juice
+        _card.image_angle += 360 * choose(-1,1);
+        _card.image_xscale = 1.4;
+        _card.image_yscale = 1.4;
+        effectStar(_card.x,_card.y,8,true,10,15);
+    	
+    	#region Swap Cards
+    	
+    	//Get Actions
+    	var _playersActs = playerActions;
+    	var _enemyActs = enemyActions;
+    	
+    	//Change Actions
+    	playerActions = _enemyActs;
+    	enemyActions = _playersActs;
+    	
+    	#endregion
+        
+        //Finish
+        timeSourceCreate(1.5,eventKaosCardDone);
 	}
 	
 	static Destroy = new createCardKaos("Deck Wrecker", "Destroys one random card from enemies hand", sCardDestroy);
@@ -67,12 +129,42 @@ function CardsKaos() {
 	
 	static BrokenDefense = new createCardKaos("Broken Defense", "Gain  [m]100%[/]  of [g]max health[/] as [b]shield[/] but reduce [g]max health[/] by a random amount", sCardBrokenDefense);
 	BrokenDefense.use = function(_card = oAttackCard, _targetEnemy = false) {
-		
+        //Juice
+    	_card.juice(true,true);
+        
+        //Remove Health
+        var _value = irandom_range(10,20);
+        if _targetEnemy
+        {
+            if global.playerMaxHp > 25 then global.playerMaxHp -= _value;
+            global.playerMaxHp = max(global.playerMaxHp,25);
+            
+        } else {
+            if global.enemyMaxHp > 25 then global.enemyMaxHp -= _value;
+            global.enemyMaxHp = max(global.enemyMaxHp,25);
+        }
+    	
+    	//Give Shield
+        var _maxHp = _targetEnemy ? global.playerMaxHp : global.enemyMaxHp;
+        attackEffectAdd(effectInfo.shield,_maxHp,!_targetEnemy);
+        
+        //Finish
+        timeSourceCreate(1.5,eventKaosCardDone);
 	}
 	
 	static Rerun = new createCardKaos("Rerun", "Retrigger all cards played this round again", sCardRerun);
 	Rerun.use = function(_card = oAttackCard, _targetEnemy = false) {
-		
+        //Show Message
+    	createAlertMessage("Retrigger All Cards");
+    	
+    	//Juice
+    	_card.juice(true,true);
+        
+        //Increase Repeat
+        global.repeatTimes += 1;
+        
+        //Finish
+        timeSourceCreate(1.5,eventKaosCardDone);
 	}
 	
 	static Vampire = new createCardKaos("Vampire", "Halfs all card values and applies them to the next round", sCardVampire);
@@ -82,12 +174,44 @@ function CardsKaos() {
 	
 	static Sugar = new createCardKaos("Sugar Rush", "Makes all your cards [o]faster[/] by a random amount for the current round[s][lg](cards will be weaker after speeds are changed)", sCardSugar);
 	Sugar.use = function(_card = oAttackCard, _targetEnemy = false) {
-		
+        //Speed Change
+        var _mult = random_range(1.8,2.5);
+        
+        //Show Message
+        createAlertMessage($"Cards speed increased by {string_currency_prettify(_mult,"x",1,false)}");
+        
+        //Juice
+        _card.juice(true,true);
+        
+        //Add Speed
+        if _targetEnemy
+        {
+            global.cardsSpeed.player *= _mult;
+        } else global.cardsSpeed.enemy *= _mult;
+        
+        //Finish
+        timeSourceCreate(1.5,eventKaosCardDone);
 	}
 	
 	static Drunk = new createCardKaos("Drunken Sailor", "Makes all your enemies cards [b]slower[/] by a random amount for the current round[s][lg](cards will be weaker after speeds are changed)", sCardDrunk);
 	Drunk.use = function(_card = oAttackCard, _targetEnemy = false) {
-		
+        //Speed Change
+        var _mult = random_range(.1,.7);
+        
+        //Show Message
+        createAlertMessage($"Cards speed decreased by {string_currency_prettify(_mult,"x",1,false)}");
+        
+        //Juice
+        _card.juice(true,true);
+        
+        //Add Speed
+        if _targetEnemy
+        {
+            global.cardsSpeed.enemy *= _mult;
+        } else global.cardsSpeed.player *= _mult;
+        
+        //Finish
+        timeSourceCreate(1.5,eventKaosCardDone);
 	}
 	
 	static HpShare = new createCardKaos("Sharing Is Caring", "Both players share a health bar", sCardShare);
@@ -102,12 +226,33 @@ function CardsKaos() {
 	
 	static Hotsauce = new createCardKaos("Hot Sauce", "All [g]healing[/] cards apply slight [o]fire damage[/] for the round", sCardHotsauce);
 	Hotsauce.use = function(_card = oAttackCard, _targetEnemy = false) {
-		
+        //Show Message
+    	createAlertMessage("Hotsauce Applied");
+    	
+    	//Juice
+    	_card.juice(true,true);
+        
+        //Set Effects For All
+        var _func = function(_value,_targetEnemy)
+        {
+            attackEffectAdd(effectInfo.fire,ceil(_value*.2),_targetEnemy);
+        }
+        array_push(global.healEffects.player,_func);
+        array_push(global.healEffects.enemy,_func);
+        
+        //Finish
+        timeSourceCreate(1.5,eventKaosCardDone);
 	}
 	
 	static Herobrine = new createCardKaos("Herobrine", "[lg]???", sCardBlank);
 	Herobrine.use = function(_card = oAttackCard, _targetEnemy = false) {
-		game_end();
+		
+        //Crashes the game cause why not
+        repeat (99999) {
+        	effectSpawn(oEffectExplosion, _card.x, _card.y, 1, 0, 0, room_width, room_height);
+        }
+        
+        timeSourceCreate(.6, game_end);
 	}
 	
 	

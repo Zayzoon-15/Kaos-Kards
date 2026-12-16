@@ -448,6 +448,7 @@
     {"id":{"name":"rShop","path":"rooms/rShop/rShop.yy",},},
     {"id":{"name":"rTesting","path":"rooms/rTesting/rTesting.yy",},},
     {"id":{"name":"rTestingCard","path":"rooms/rTestingCard/rTestingCard.yy",},},
+    {"id":{"name":"rTestingCardKaos","path":"rooms/rTestingCardKaos/rTestingCardKaos.yy",},},
     {"id":{"name":"rTestingEnemy","path":"rooms/rTestingEnemy/rTestingEnemy.yy",},},
     {"id":{"name":"rTestingMusic","path":"rooms/rTestingMusic/rTestingMusic.yy",},},
     {"id":{"name":"rTestingVoice","path":"rooms/rTestingVoice/rTestingVoice.yy",},},
@@ -1119,6 +1120,7 @@
   "resourceVersion":"2.0",
   "RoomOrderNodes":[
     {"roomId":{"name":"rSetup","path":"rooms/rSetup/rSetup.yy",},},
+    {"roomId":{"name":"rTestingCardKaos","path":"rooms/rTestingCardKaos/rTestingCardKaos.yy",},},
     {"roomId":{"name":"rTestingCard","path":"rooms/rTestingCard/rTestingCard.yy",},},
     {"roomId":{"name":"rDeckBuilder2","path":"rooms/rDeckBuilder2/rDeckBuilder2.yy",},},
     {"roomId":{"name":"rDeckBuilder1","path":"rooms/rDeckBuilder1/rDeckBuilder1.yy",},},

@@ -248,12 +248,23 @@ function eventKaosRoundStarted()
 function eventKaosCardDone()
 {
     //Destroy Kaos Card
-    with oAttackCard
+    with oParCard
     {
-        if card.info.type == CARDTYPES.KAOS
+        if info.type == CARDTYPES.KAOS
         {
             //Stars
             effectStar(x,y,10,true,20,25);
+            
+            //Recreate If Test Room
+            if room == rTestingCard or room == rTestingCardKaos {
+                timeSourceCreate(1, function(){
+                    instance_create_layer(x, y, "Instances", oCardTest, {
+                        info : argument0,
+                        targetEnemy : argument1,
+                        autoFire : false
+                    })
+                },[info, targetEnemy]);
+            }
             
             //Destroy
             instance_destroy();

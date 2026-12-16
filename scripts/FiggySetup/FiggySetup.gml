@@ -24,7 +24,8 @@ function FiggySetup() {
         Figgy.Button("DeckBuilder",function(){transStart(rDeckBuilder1)});
         Figgy.Separator("Testing");
         Figgy.Button("Test Room",function(){transStart(rTesting)});
-        Figgy.Button("Card Test Room",function(){transStart(rTestingCard)});
+        Figgy.Button("Action Card Test Room",function(){transStart(rTestingCard)});
+        Figgy.Button("Kaos Card Test Room",function(){transStart(rTestingCardKaos)});
         Figgy.Button("Music Test Room",function(){transStart(rTestingMusic)});
         Figgy.Button("Voice Test Room",function(){transStart(rTestingVoice)});
         Figgy.Button("Enemy Test Room",function(){transStart(rTestingEnemy)});
