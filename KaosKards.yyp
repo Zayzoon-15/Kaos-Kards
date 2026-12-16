@@ -412,6 +412,7 @@
     {"id":{"name":"oTestMusic","path":"objects/oTestMusic/oTestMusic.yy",},},
     {"id":{"name":"oTestVoice","path":"objects/oTestVoice/oTestVoice.yy",},},
     {"id":{"name":"oTimer","path":"objects/oTimer/oTimer.yy",},},
+    {"id":{"name":"oTimeSource","path":"objects/oTimeSource/oTimeSource.yy",},},
     {"id":{"name":"oTipBox","path":"objects/oTipBox/oTipBox.yy",},},
     {"id":{"name":"oTourneyArrow","path":"objects/oTourneyArrow/oTourneyArrow.yy",},},
     {"id":{"name":"oTourneyBack","path":"objects/oTourneyBack/oTourneyBack.yy",},},

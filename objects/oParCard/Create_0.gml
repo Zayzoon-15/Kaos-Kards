@@ -176,6 +176,20 @@ playAnim = function(_anim = [new cardAnim(0, "x", 1)]) {
             _play(_info);
         } else timeSourceCreate(_info.frameDelay + _frame, _play,[_info],time_source_units_frames);
         
+        ////Destroy After Done
+        //if i == array_length(_anim) - 1 {
+            //timeSourceCreate(_info.frameDelay + _frame + 1, function(_anim){
+                //debugAlert("DELETE CONSTRUCTORS");
+                //
+                //for (var i = 0; i < array_length(_anim); i++) {
+                	//delete _anim[i];
+                //}
+                //
+                //curAnim = undefined;
+                //
+            //},[_anim],time_source_units_frames);
+        //}
+        
         //Increase Frame
         _frame += _info.frameDelay;
         

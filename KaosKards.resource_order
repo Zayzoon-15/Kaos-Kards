@@ -245,6 +245,7 @@
     {"name":"oTestMusic","order":1,"path":"objects/oTestMusic/oTestMusic.yy",},
     {"name":"oTestVoice","order":2,"path":"objects/oTestVoice/oTestVoice.yy",},
     {"name":"oTimer","order":1,"path":"objects/oTimer/oTimer.yy",},
+    {"name":"oTimeSource","order":8,"path":"objects/oTimeSource/oTimeSource.yy",},
     {"name":"oTipBox","order":4,"path":"objects/oTipBox/oTipBox.yy",},
     {"name":"oTourneyBack","order":1,"path":"objects/oTourneyBack/oTourneyBack.yy",},
     {"name":"oTourneyBtnInfo","order":1,"path":"objects/oTourneyBtnInfo/oTourneyBtnInfo.yy",},

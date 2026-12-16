@@ -1,4 +1,3 @@
-delta_init();
 d_speed = 0;
 d_hspeed = 0;
 d_vspeed = 0;

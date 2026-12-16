@@ -178,17 +178,27 @@ function broadcastSequence(_message,_func)
 /// @param {constant.timesourceunits} _units [seconds] The unit source to use
 /// @param {constant.timesource} [_source] [game] The time source to use
 /// @returns {Id.TimeSource} The time source
-function timeSourceCreate(_time,_action,_args = [],_units = time_source_units_seconds,_source = time_source_game)
+function timeSourceCreate(_time,_action,_args = [],_units = time_source_units_seconds)
 {
-    //Setup Time Source
-    var _timeSource = time_source_create(_source, _time, _units, _action,_args);
-    time_source_start(_timeSource);
+    //Create Time Source Object
+    instance_create_depth(0, 0, 0, oTimeSource, {
+        time : _time,
+        timeUnits : _units,
+        action : _action,
+        args : _args,
+        parent : self.id
+    });
     
-    //Add To Global Array
-    array_push(global.timeSources,_timeSource);
     
-    //Return Time Source
-    return {source:_timeSource,id:array_length(global.timeSources)-1};
+    ////Setup Time Source
+    //var _timeSource = time_source_create(_source, _time, _units, _action, _args, _repeats, _expire);
+    //time_source_start(_timeSource);
+    //
+    ////Add To Global Array
+    ////array_push(global.timeSources,_timeSource);
+    //
+    ////Return Time Source
+    //return {source:_timeSource,id:array_length(global.timeSources)-1};
 }
 
 

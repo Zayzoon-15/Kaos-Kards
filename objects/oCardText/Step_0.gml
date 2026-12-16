@@ -10,7 +10,7 @@ if instance_exists(parent)
     //Set Position    
     x = parent.x;
     var _targetY = flipInfo ? parent.bbox_bottom+20 : parent.bbox_top-20;
-    y = lerp(y,_targetY,.2);
+    y = lerp_dt(y,_targetY,.2);
 	
     depth = parent.depth-(depthChange);
     
