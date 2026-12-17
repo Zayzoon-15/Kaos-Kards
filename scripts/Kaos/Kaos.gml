@@ -17,10 +17,10 @@
 function kaosActionSwoop(_targetEnemy)
 {
 	//Create Bread Attack
-	instance_create_layer(x,y-150,"Attacks",oSwoopChoose);
+	instance_create_layer(_card.x,_card.y-150,"Attacks",oSwoopChoose);
 	
 	//Juice
-	cardJuice(true);
+	_card.juice(true);
     
     //Finish
     timeSourceCreate(4,eventKaosCardDone);

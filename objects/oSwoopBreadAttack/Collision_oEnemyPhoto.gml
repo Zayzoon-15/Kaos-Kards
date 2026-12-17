@@ -5,14 +5,14 @@ if state == states.attackEnemy
 	hurtEnemy(value);
 	
 	//Hit Effect
-	effectNumber(x,y,-value);
+	effectNumber(x,y,value,"damage");
 	
 	//Bread Effect
-	instance_create_layer(x,y,"Effects",oBreadHitEffect,{
-		hspeed : -2,
+	var _bread = instance_create_layer(x,y,"Effects",oBreadHitEffect,{
 		image_xscale : image_xscale,
 		image_yscale : image_yscale
 	});
+    _bread.d_hspeed = -4;
 	
 	//Destroy
 	instance_destroy();

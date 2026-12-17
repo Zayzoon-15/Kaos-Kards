@@ -1,6 +1,6 @@
 ///@desc Spawn Birds
 
-//Time
+
 var _time = .2;
 
 for (var i = 0; i < 5; i++) {
@@ -10,7 +10,7 @@ for (var i = 0; i < 5; i++) {
     {
         instance_create_depth(-10,-10,depth-1,oSwoopBirdAttack,{
             targetEnemy : _targetEnemy,
-            value : ceil(value/3)
+            value : ceil(value/2)
         })
     }
     

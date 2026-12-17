@@ -3,8 +3,8 @@
 //Create Bread
 instance_create_layer(0,0,"Effects",oSwoopBreadAttack,{
 	targetEnemy : targetEnemy,
-	value : irandom_range(5,10)
+	value : irandom_range(7,15)
 });
 
 //Destroy
-alarm[1] = 60;
+d_alarm[1] = 60;

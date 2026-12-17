@@ -28,11 +28,13 @@ d_gravity = .2;
 switch (type) {
 	case "heal":
         baseColor = #5de37c;
+        value = abs(value);
     break;
 
 	case "damage":
         baseColor = #f77777;
         shake = 10;
+        value = -abs(value);
     break;
 
 	case "shield":

@@ -12,4 +12,4 @@ direction = point_direction(x,y,oEnemyPhoto.x,oEnemyPhoto.y);
 image_angle = direction;
 
 //Speed
-speed = 45;
+d_speed = 45;

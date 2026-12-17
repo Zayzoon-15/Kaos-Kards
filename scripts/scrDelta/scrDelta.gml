@@ -41,3 +41,24 @@ function delta(argument0 = 1) {
 function seconds(argument0) {
 	return global.__delta_fps * argument0;
 }
+
+/// @desc Used to setup up alarms to work with delta time
+function deltaAlarmSetup() {
+    d_alarm = undefined;
+    for (var i = 12; i > 0; i--) {
+        d_alarm[i] = 0;
+    }
+}
+
+/// @desc Used to update up alarms to work with delta time
+function deltaAlarmStep() {
+    for (var i = 0; i < 12; i++) {
+        if (d_alarm[i] > 0) {
+            d_alarm[i] -= delta();
+            if (d_alarm[i] <= 0) {
+                d_alarm[i] = 0;
+                event_perform(ev_alarm, i);
+            }
+        }
+    }
+}

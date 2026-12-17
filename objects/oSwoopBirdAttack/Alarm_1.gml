@@ -8,7 +8,7 @@ effectStar(x,y,15,false,_starOffset,_starOffset);
 hurtPlayer(value);
 
 //Hit Effect
-effectNumber(x,y,-value);
+effectNumber(x,y,value,"damage");
 
 //Destroy
 instance_destroy();

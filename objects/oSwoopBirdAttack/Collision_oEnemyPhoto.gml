@@ -8,5 +8,5 @@ if state == states.attackEnemy
 	hurtEnemy(value);
 	
 	//Hit Effect
-	effectNumber(x,y,-value);
+	effectNumber(x,y,value,"damage");
 }

@@ -1,6 +1,9 @@
-d_speed = 0;
-d_hspeed = 0;
-d_vspeed = 0;
+d_speed = speed;
+speed = 0;
+d_hspeed = hspeed;
+hspeed = 0;
+d_vspeed = vspeed;
+vspeed = 0;
 __d_speed_last = 0;
 __d_hspeed_last = 0;
 __d_vspeed_last = 0;

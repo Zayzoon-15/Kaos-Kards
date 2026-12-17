@@ -13,7 +13,7 @@ image_angle = direction;
 
 //Speed
 startSpeed = 35;
-speed = startSpeed;
+d_speed = startSpeed;
 
 //Hit
 hitPhoto = false;

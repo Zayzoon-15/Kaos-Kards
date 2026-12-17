@@ -1,6 +1,2 @@
-
-if state == states.attackPlayer
-{
-	//Turn
-	image_angle += turnSpd*dir;
-}
+//Turn
+if state == states.attackPlayer then image_angle += delta(turnSpd*dir);

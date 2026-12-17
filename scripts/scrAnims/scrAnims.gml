@@ -19,7 +19,7 @@ function animManager(_info = enemyInfo.dog) constructor {
         if currentAnim != undefined
         {
             //Update Frame
-            frame += sprite_get_speed(parent.sprite_index) / 60;
+            frame += delta(sprite_get_speed(parent.sprite_index) / 60);
             
             if frame >= currentAnim.length 
             {
@@ -55,7 +55,7 @@ function animManager(_info = enemyInfo.dog) constructor {
         
         if ignoreTime > 0
         {
-            ignoreTime --;
+            ignoreTime -= delta();
         } else if resetAnim != ""
         {
             play(resetAnim);

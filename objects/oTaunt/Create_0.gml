@@ -26,13 +26,13 @@ if targetEnemy
     global.enemyComboMeter -= _stealValue;
     
     //Enemy Get Mad
-    if instance_exists(oEnemyPhoto) then oEnemyPhoto.anim.play("hurt");
+    if instance_exists(oEnemyPhoto) then oEnemyPhoto.anim.play("hurt", "idle", 140);
 } else {
     global.playerComboMeter -= _stealValue;
     global.enemyComboMeter += _value;
     
     //Enemy Get Happy
-    if instance_exists(oEnemyPhoto) then oEnemyPhoto.anim.play("win");
+    if instance_exists(oEnemyPhoto) then oEnemyPhoto.anim.play("win", "idle", 140);
 }
 
 //Sound

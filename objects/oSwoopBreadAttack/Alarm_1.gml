@@ -9,7 +9,7 @@ effectStar(room_width/2,room_height/2,35,false,-_starX,_starX,-_starY,_starY);
 hurtPlayer(value);
 
 //Hit Effect
-effectNumber(x,y,-value);
+effectNumber(x,y,value,"damage");
 
 //Destroy
 instance_destroy();

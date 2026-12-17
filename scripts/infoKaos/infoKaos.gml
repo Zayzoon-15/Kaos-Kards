@@ -2,7 +2,14 @@ function CardsKaos() {
 	
 	static Swoop = new createCardKaos("Swoop", "Targets either the enemy or the player and causes a swarm of birds to attack", sCardSwoop);
 	Swoop.use = function(_card = oAttackCard, _targetEnemy = false) {
-		
+        //Create Bread Attack
+    	instance_create_layer(_card.x,_card.y-150,"Attacks",oSwoopChoose);
+    	
+    	//Juice
+    	_card.juice(true);
+        
+        //Finish
+        timeSourceCreate(4,eventKaosCardDone);
 	}
 	
 	static Discard = new createCardKaos("Clean Up", "Cleans the discard bin for all players", sCardDiscard);
