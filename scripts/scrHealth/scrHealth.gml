@@ -6,7 +6,7 @@
 function hurtEnemy(_value,_ignoreShield = false,_giveCombo = true)
 {	
     //Enemy Photo
-    with oEnemyPhoto {hurt();}
+    oEnemyPhoto.hurt();
 	
     //Give Combo
     if _giveCombo
@@ -64,7 +64,7 @@ function hurtEnemy(_value,_ignoreShield = false,_giveCombo = true)
 function hurtPlayer(_value,_ignoreShield = false,_giveCombo = true)
 {
     //Enemy Photo
-    with oEnemyPhoto {win();}
+    oEnemyPhoto.win();
     
     //Give Combo
     if _giveCombo

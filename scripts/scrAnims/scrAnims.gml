@@ -16,7 +16,7 @@ function animManager(_info = enemyInfo.dog) constructor {
     //Functions
     static update = function()
     {
-        if currentAnim != undefined
+        if is_struct(currentAnim)
         {
             //Update Frame
             frame += delta(sprite_get_speed(parent.sprite_index) / 60);
@@ -56,14 +56,14 @@ function animManager(_info = enemyInfo.dog) constructor {
         if ignoreTime > 0
         {
             ignoreTime -= delta();
-        } else if resetAnim != ""
+        } else if resetAnim != "" and ignoreTime <= 0 and currentAnim.loop
         {
             play(resetAnim);
             resetAnim = "";
         }
     }
     
-    static play = function(_anim = "idle",_resetAnim = "",_ignoreTime = 0)
+    static play = function(_anim = "idle",_resetAnim = "",_ignoreTime = 0,_overrideAnim = false)
     {
         //Animation Does Not Exist
         if !variable_struct_exists(animInfo,_anim)
@@ -74,11 +74,13 @@ function animManager(_info = enemyInfo.dog) constructor {
         
         //Get Clip
         var _clip = variable_struct_get(animInfo, _anim);
+        var _curName = is_struct(currentAnim) ? currentAnim.name : "";
         
         //Switch Animation
-        if _clip != undefined and currentAnim != _clip and ignoreTime <= 0
+        if _clip != undefined and ( (_curName != _anim and ignoreTime <= 0) or _overrideAnim )
         {
-            currentAnim = _clip;
+            print(_anim, ignoreTime, _ignoreTime, _overrideAnim);
+            currentAnim = structMerge({name : _anim}, _clip);
             frame = 0;
             animationEnd = false;
             ignoreTime = _ignoreTime;

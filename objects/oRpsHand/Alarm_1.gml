@@ -59,7 +59,7 @@ if winner
     depth = _otherHand.depth - 5;
     
     //Tween
-    TweenEasyScale(image_xscale,1,1.4*sign(image_xscale),1,0,40,EaseOutElastic);
+    TweenEasyScale(image_xscale,1,1.4*sign(image_xscale),1,0,40/60,EaseOutElastic);
     
     //Hurt
     timeSourceCreate(8.5,function() {
@@ -74,11 +74,13 @@ if winner
         if handId == 1
         {
             hurtEnemy(_amount);
+            oEnemyPhoto.anim.play("hurt","idle",60 * 3,true);
         }
         
         if handId == 0
         {
             hurtPlayer(_amount);
+            oEnemyPhoto.anim.play("win","idle",60 * 3,true);
         }
         
     },[],time_source_units_frames);

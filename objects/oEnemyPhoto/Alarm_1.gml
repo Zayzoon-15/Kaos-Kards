@@ -6,7 +6,7 @@ if global.currentEnemy.dialogue.talkChance == -1 or global.enemyHp <= 0 or !glob
 //Choose If Shouldn't Talk
 if irandom_range(1,global.currentEnemy.dialogue.talkChance) != 1
 {
-    alarm[1] = random_range(70,150);
+    d_alarm[1] = random_range(70,150);
     exit;
 }
 

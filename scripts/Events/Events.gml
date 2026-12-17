@@ -258,7 +258,7 @@ function eventKaosCardDone()
             //Recreate If Test Room
             if room == rTestingCard or room == rTestingCardKaos {
                 timeSourceCreate(1, function(){
-                    instance_create_layer(x, y, "Instances", oCardTest, {
+                    instance_create_layer(ROOM_CENTER.x, ROOM_CENTER.y, "Instances", oCardTest, {
                         info : argument0,
                         targetEnemy : argument1,
                         autoFire : false

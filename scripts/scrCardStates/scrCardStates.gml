@@ -68,7 +68,7 @@ function cardStateHand(){
             var _dir = sign(mouse_x - x);
             var _start = _dir == -1 ? 0 : 360;
             var _end = _dir == -1 ? 360 : 0;
-            TweenFire(self,EaseOutBack,TWEEN_MODE_ONCE,false,0,60,"cardAngle",_start,_end);
+            TweenFire(self,EaseOutBack,TWEEN_MODE_ONCE,true,0,1,"cardAngle",_start,_end);
         }
         onMouse = 0;
     }

@@ -1,3 +1,5 @@
+deltaAlarmSetup();
+
 //Set Sprite
 sprite_index = global.currentEnemy.sprite;
 
@@ -10,29 +12,23 @@ anim.play("idle");
 canHover = true;
 
 //Talking
-alarm[1] = 80;
+d_alarm[1] = 80;
 
 //Functions
 hurt = function()
 {
     //Play Animation
-    anim.play("hurt");
+    anim.play("hurt","idle",50);
     shake += 15;
-    
-    //Start Reset
-    alarm[0] = 40;
 }
 
 win = function(_stars = true)
 {
     //Play Animation
-    anim.play("win");
+    anim.play("win","idle",50);
     
     //Stars
     if _stars then effectStar(x,y,10,false,10,15);
-    
-    //Start Reset
-    alarm[0] = 40;
 }
 
 talk = function()

@@ -27,7 +27,7 @@ if playerWon
 	with oEnemyPhoto
 	{
 		//Set Animation
-        anim.play("hurt");
+        anim.play("hurt", "", 0, true);
 		canHover = false;
 		
 		//Set Death Photo

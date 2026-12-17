@@ -106,17 +106,62 @@ function CardsKaos() {
 	
 	static Destroy = new createCardKaos("Deck Wrecker", "Destroys one random card from enemies hand", sCardDestroy);
 	Destroy.use = function(_card = oAttackCard, _targetEnemy = false) {
-		
+        instance_create_depth(ROOM_CENTER.x,-200,depth,oDeckWreckerCard,{
+    		targetEnemy : _targetEnemy,
+            card : _card
+    	});
 	}
 	
 	static Freeze = new createCardKaos("Freezing Ace", "[aq]Freezes[/] a random slot from the enemies side making it unusable", sCardFreeze);
 	Freeze.use = function(_card = oAttackCard, _targetEnemy = false) {
-		
+        //Show Message
+    	createAlertMessage("Slots Frozen For Next Round");
+    	
+    	//Sound
+    	audioPlaySfx(snFreeze);
+        
+        //Juice
+        _card.juice();
+        
+        //Get Array
+        var _array = _targetEnemy ? global.disabledSlots.enemy : global.disabledSlots.player;
+        
+        //Get Target Slot
+        var _slot = irandom_range(1,3); //1-3 for only action slots
+        //Make Sure Same Numbers Dont Repeat
+        while _array[_slot]
+        {
+            _slot = irandom_range(1,3);
+        }
+        
+        //Disable Slot
+        _array[_slot] = true; 
+        
+        //Finish
+        timeSourceCreate(2,eventKaosCardDone);
 	}
 	
 	static Rps = new createCardKaos("Rock Paper Scissors", "Play rock paper scissors against the enemy", sCardRps);
 	Rps.use = function(_card = oAttackCard, _targetEnemy = false) {
-		
+        //Change Song
+        audioPlaySong(global.currentEnemy.customSong.minigame);
+        
+    	//Create Text
+    	instance_create_layer(0,0,"Attacks",oRpsText);
+    	
+    	//Create Choices
+    	var _offset = sprite_get_width(sRpsChoice) * 2;
+    	for (var i = 0; i < 3; ++i) {	
+    	    instance_create_layer(ROOM_CENTER.x + (_offset*(i-1)),ROOM_CENTER.y,"Attacks",oRpsChoice,{
+    			choiceId : i
+    		});
+    	}
+    	
+    	//Star Sound
+    	audioPlaySfx([snStars1,snStars2]);
+    	
+    	//Move Card
+        _card.placedY += 200;
 	}
 	
 	static Brawl = new createCardKaos("Retro Brawler Card", "Play smash bros bro lets smash rn bro >:D", sCardBrawl);
@@ -256,7 +301,7 @@ function CardsKaos() {
 		
         //Crashes the game cause why not
         repeat (99999) {
-        	effectSpawn(oEffectExplosion, _card.x, _card.y, 1, 0, 0, room_width, room_height);
+        	effectCreate(oEffectExplosion, _card.x, _card.y, 1, 0, 0, room_width, room_height);
         }
         
         timeSourceCreate(.6, game_end);

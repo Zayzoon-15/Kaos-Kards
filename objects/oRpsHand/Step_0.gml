@@ -4,7 +4,7 @@ if !winner then frame = 0; //Don't Play Animation
 
 //Animate
 var _value = animGetValue(acRps,animPos);
-animPos += animSpd;
+animPos += delta(animSpd);
 image_angle = handId == 0 ? _value : -_value;
 
 //Choose Action
@@ -42,7 +42,7 @@ if animPos >= .5 and played
 if winner
 {
 	var _x = handId == 0 ? 0 : room_width;
-	x = lerp(x,_x,.2);
+	x = lerp_dt(x,_x,.2);
 }
 
 //Play Sound

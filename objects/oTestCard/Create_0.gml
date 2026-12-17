@@ -61,7 +61,7 @@ cardJuice = function(_stars = true,_starSound = false,_angle = true,_angleAmount
 /// @desc Makes the card shake from left to right
 cardShake = function()
 {
-    TweenFire(self,EaseLinear,TWEEN_MODE_ONCE,false,0,10,"curvePos",0,1);
+    TweenFire(self,EaseLinear,TWEEN_MODE_ONCE,true,0,10/60,"curvePos",0,1);
 }
 
 /// @desc The card hurt effect

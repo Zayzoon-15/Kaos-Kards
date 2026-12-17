@@ -1,4 +1,6 @@
 
+deltaAlarmSetup();
+
 #region Get And Remove Target Card
 
 //Get Target List
@@ -37,6 +39,9 @@ if ds_list_is_empty(_newList)
     exit;
 }
 
+//Move Card    
+card.placedX += targetEnemy ? -200 : 200;
+
 //Get Target card
 targetCard = ds_list_get_random(_newList);
 
@@ -55,10 +60,10 @@ ds_list_destroy(_newList);
 #endregion
 
 //Intro Animation
-TweenEasyMove(x,targetEnemy ? -sprite_height : SCREEN_HEIGHT + sprite_height,x,ROOM_CENTER.y,0,18,EaseOutBack);
+TweenEasyMove(x,targetEnemy ? -sprite_height : SCREEN_HEIGHT + sprite_height,x,ROOM_CENTER.y,0,.3,EaseOutBack);
 
 //Start Rip Animation
-alarm[0] = 50;
+d_alarm[0] = 50;
 
 //Set Rip Values
 ripOneY = 0;

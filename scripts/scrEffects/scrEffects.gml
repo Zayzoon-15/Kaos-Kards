@@ -12,7 +12,7 @@
 ///@arg {real} _height The height (Default = sprite_height)
 ///@arg {string} _layer The layer to make the effect on (Default = "Effects")
 ///@arg {real} _depthOveride The depth of the effect (Default = undefined)
-function effectSpawn(_effect,_x,_y,_amount = 5,_xOffset = 30,_yOffset = 30,_width = sprite_width,_height = sprite_height,_layer = "Effects",_depthOveride = undefined)
+function effectCreate(_effect,_x,_y,_amount = 5,_xOffset = 30,_yOffset = 30,_width = sprite_width,_height = sprite_height,_layer = "Effects",_depthOveride = undefined)
 {
 	//Set Amount
 	_amount *= global.partAmount;

@@ -300,7 +300,7 @@ function arrayGetDuplicates(_array,_targetCount = 2) {
 /// @param {struct} _secondary The second struct
 /// @param {any*} _shared If it should only combine things they share
 /// @returns {struct} The combined structs
-function structMerge(_primary, _secondary, _shared)	{
+function structMerge(_primary, _secondary, _shared = false)	{
 	var _returnStruct = _primary;
 	
 	if (_shared)	{
