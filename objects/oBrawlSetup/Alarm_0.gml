@@ -34,4 +34,4 @@ if global.mobile
 }
 
 //Start Count
-alarm[1] = 40;
+d_alarm[1] = 40;

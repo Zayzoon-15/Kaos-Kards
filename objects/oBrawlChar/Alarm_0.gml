@@ -5,7 +5,7 @@
 //If Blocking Leave
 if blocking
 {
-    alarm[0] = aiBlockTime;
+    d_alarm[0] = aiBlockTime;
     exit;
 }
 

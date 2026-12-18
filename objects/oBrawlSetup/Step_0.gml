@@ -17,3 +17,4 @@ _params_struct.g_CellSize = pixelAmount;
 
 //Apply Params
 fx_set_parameters(fxLayer, _params_struct);
+

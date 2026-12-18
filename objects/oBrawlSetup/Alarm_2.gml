@@ -5,8 +5,8 @@ depth -= 10;
 fade = true;
 
 //Tween
-TweenEasyScale(1,1,0,0,50,35,EaseInBack);
-alarm[3] = 90;
+TweenEasyScale(1,1,0,0,50/60,35/60,EaseInBack);
+d_alarm[3] = 90;
 
 //Audio
 timeSourceCreate(65,function()

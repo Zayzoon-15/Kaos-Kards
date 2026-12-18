@@ -47,7 +47,7 @@ textSetup(fnMain,fa_center,fa_bottom,c_white,textAlpha);
 var _x = x + 5*dir;
 var _y = bbox_top - 10;
 var _text = playerId == 0 ? "PLAYER" : "ENEMY";
-nameTriFrame += sprite_get_speed(sBrawlTri)/60;
+nameTriFrame += delta(sprite_get_speed(sBrawlTri)/60);
 
 //Draw Name
 draw_text(_x,_y-4,_text);

@@ -1,3 +1,3 @@
 //Decrease Life Span
-lifeSpan --;
+lifeSpan -= delta();
 if lifeSpan <= 0 then instance_destroy();

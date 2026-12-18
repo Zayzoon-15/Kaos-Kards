@@ -166,17 +166,51 @@ function CardsKaos() {
 	
 	static Brawl = new createCardKaos("Retro Brawler Card", "Play smash bros bro lets smash rn bro >:D", sCardBrawl);
 	Brawl.use = function(_card = oAttackCard, _targetEnemy = false) {
-		
+        //Create Map
+    	instance_create_layer(_card.x,_card.bbox_top+45,"Effects",oBrawlSetup);
+    	
+    	//Change Pos
+    	_card.placedY += 50;
 	}
 	
 	static Sticky = new createCardKaos("Sticky Hand", "Use a sticky hand to steal a card from the enemy", sCardSticky, 4);
 	Sticky.use = function(_card = oAttackCard, _targetEnemy = false) {
-		
+        //Remove Card
+        var _lostCard = noone;
+        if _targetEnemy
+        {
+            _lostCard = enemyDeck[irandom_range(0,array_length(enemyDeck)-1)];
+            array_push(global.enemyRemovedCards,_lostCard);
+            
+            array_push(global.playerAddCards,_lostCard);
+        } else {
+            _lostCard = playerDeck[irandom_range(0,array_length(playerDeck)-1)];
+            array_push(global.playerRemovedCards,_lostCard);
+            
+            array_push(global.enemyAddCards,_lostCard);
+        }
+        
+        //Print
+        if _targetEnemy
+        {
+            print("Enemy Lost", _lostCard);
+        } else print("Player Lost", _lostCard);
+        
+        //For Now
+        createAlertMessage("Imagine A Sticky Hand Grabbing A Card");
+        
+        //Finish
+        timeSourceCreate(2,eventKaosCardDone);
 	}
 	
 	static Hotdog = new createCardKaos("Hotdog!", "Compete in a hotdog eating contest with the enemy to gain [g]health", sCardHotdog);
 	Hotdog.use = function(_card = oAttackCard, _targetEnemy = false) {
-		
+        
+        //Create Map
+        //instance_create_depth(0,0,depth + 1,oHotdog_old);
+    	
+    	//Change Pos
+    	//targetY = room_height - (sprite_get_height(sCardBlank)/2 + 30);
 	}
 	
 	static BrokenDefense = new createCardKaos("Broken Defense", "Gain  [m]100%[/]  of [g]max health[/] as [b]shield[/] but reduce [g]max health[/] by a random amount", sCardBrokenDefense);

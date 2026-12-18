@@ -16,7 +16,7 @@ count ++;
 //Set Alarm
 if count < 4
 {
-	alarm[1] = 70;
+	d_alarm[1] = 70;
 } else {
 	//Start Song
 	audioPlaySong(choose("Retro1","Retro2"),300,"Pause");

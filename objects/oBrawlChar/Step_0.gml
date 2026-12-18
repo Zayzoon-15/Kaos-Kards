@@ -1,11 +1,11 @@
 //Increase Block Chance
 if !blocking
 {
-	blockChance += 0.01;
+	blockChance += delta(0.01);
 	blockChance = clamp(blockChance,0,5);
 } else
 {
-	blockChance -= 0.01;
+	blockChance -= delta(0.01);
 }
 
 //Set Block
@@ -24,8 +24,8 @@ if hp <= 0
 	{
 		if !gameover
 		{
-			alarm[4] = 40;
-			alarm[2] = 200;
+			d_alarm[4] = 40;
+			d_alarm[2] = 200;
 			gameover = true;
 			loser = other.playerId
 		}
@@ -62,15 +62,15 @@ if playerId == 0
 	
 } else { //Enemy Ai
     
-	if !alarm[0] and !won
+	if !d_alarm[0] and !won
 	{
-		alarm[0] = random_range(5,15)/global.currentEnemy.difficulty.gameSkill;
+		d_alarm[0] = random_range(5,15)/global.currentEnemy.difficulty.gameSkill;
 	}
 	
 	if aiBlockTime > 0 and canMove
 	{
 		actBlock();
-		aiBlockTime --;
+		aiBlockTime -= delta();
 	}
 	
 	if won
@@ -92,12 +92,12 @@ if hitStun <= 0 and (punchStun <= 0 or !onGround) and !blocking
 } else xspd = 0;
 
 //Reduce Knock Back
-knockBack = lerp(knockBack,0,.3);
+knockBack = lerp_dt(knockBack,0,.3);
 
 //Move
 if canMove
 {
-	move_and_collide(xspd+knockBack,0,oBrawlChar);
+	move_and_collide(delta(xspd+knockBack),0,oBrawlChar);
 }
 
 //Fall
@@ -111,7 +111,7 @@ if place_meeting(x,y+yspd,oBrawlSolid)
 	yspd = 0;
 	onGround = true;
 } else onGround = false;
-y += yspd;
+y += delta(yspd);
 
 //Clamp
 x = clamp(x,oBrawlSetup.bbox_left+40,oBrawlSetup.bbox_right-40);
@@ -125,10 +125,10 @@ x = clamp(x,oBrawlSetup.bbox_left+40,oBrawlSetup.bbox_right-40);
 hp = clamp(hp,0,100);
 
 //Reduce Stuns
-punchStun --;
-hitStun --;
-invisTime --;
-invisFlash --;
+punchStun -= delta();
+hitStun -= delta();
+invisTime -= delta();
+invisFlash -= delta();
 
 //Flash
 if invisTime > 0 and invisFlash <= -10

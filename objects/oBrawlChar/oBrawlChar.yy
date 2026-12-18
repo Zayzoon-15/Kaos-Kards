@@ -15,7 +15,10 @@
     "name":"Brawl",
     "path":"folders/Objects/Attacks/Kaos/Brawl.yy",
   },
-  "parentObjectId":null,
+  "parentObjectId":{
+    "name":"oDeltaObject",
+    "path":"objects/oDeltaObject/oDeltaObject.yy",
+  },
   "persistent":false,
   "physicsAngularDamping":0.1,
   "physicsDensity":0.5,

@@ -1,5 +1,7 @@
+deltaAlarmSetup();
+
 //Animate
-TweenEasyScale(.2,.2,1,1,0,40,EaseOutBack);
+TweenEasyScale(.2,.2,1,1,0,40/60,EaseOutBack);
 image_index = 1;
 
 //Audio
@@ -10,7 +12,7 @@ lastSong = global.curSong;
 audioPlaySong(noone,3000,"Pause");
 
 //Load Game
-alarm[0] = 40;
+d_alarm[0] = 40;
 gameover = false;
 loser = -1;
 

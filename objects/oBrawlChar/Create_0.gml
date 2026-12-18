@@ -1,3 +1,5 @@
+event_inherited();
+
 //Set Position
 y = oBrawlSetup.y + 30 - sprite_get_height(sBrawlMap)/2;
 x = playerId == 1 ? x - 90 : x + 90;
@@ -67,7 +69,7 @@ xscale = 1;
 yscale = 1;
 dir = playerId == 1 ? 1 : -1;
 textAlpha = 1;
-TweenFire(self,EaseLinear,0,false,320,40,"textAlpha",1,0);
+TweenFire(self,EaseLinear,0,true,320/60,40/60,"textAlpha",1,0);
 nameTriFrame = 0;
 
 //Winner
@@ -115,18 +117,18 @@ actHit = function(_blockBroke = false)
 			if !blocking
 			{
 				knockBack -= 5 * dir;
-				punchStun += 10;
+				punchStun += delta(10);
 			}
 		}
 		
 		//Reduce Block Chance
-		blockChance --;
+		blockChance -= delta();
 		
 		//Broke Block
 		if blockChance <= 0
 		{
 			//Reduce Block Chance More
-			blockChance -= 5;
+			blockChance -= delta(5);
 			blocking = false;
 			
 			//Stun
@@ -205,7 +207,7 @@ actBlock = function()
 	if blockChance <= 0
 	{
 		//Reduce Block Chance More
-		blockChance -= 5;
+		blockChance -= delta(5);
 		blocking = false;
 			
 		//Stun
