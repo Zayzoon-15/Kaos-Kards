@@ -43,6 +43,7 @@ if struct_exists(info,"genre") and info.genre == CARDACT_GENRES.ATTACK and value
 var _actTime = info.attackSpd * (targetEnemy ? global.cardsSpeed.player : global.cardsSpeed.enemy);
 if info.type == CARDTYPES.KAOS then _actTime = 60;
 if combo then _actTime = 80;
+    print(info.name, "Act speed", _actTime);
 alarm[0] = _actTime;
 
 //Repeat

@@ -42,9 +42,7 @@ function createCardAction(_name = "Name",_desc = "Description",_sprite = sCardBl
         
 	}
     
-	static combo = function(_card = oCard, _targetEnemy = true) {
-        
-	}
+	static combo = EMPTY_COMBO;
     
 	static afterRange = function(_card = oCard, _targetEnemy = true,_curValue = 0) {
         

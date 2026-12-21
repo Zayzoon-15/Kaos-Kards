@@ -1,30 +1,28 @@
 ///@desc Create Kaos Card
 
-print("KAOS PLACE KAOS CARD");
-
-//Create Card
-var _createKaos = function(_card,_y,_targetEnemy)
-{
-    instance_create_layer(room_width/2,_y,"Cards",oAttackCard,{
-        card : _card,
-        targetX : room_width/2,
-        targetY : room_height/2,
-        targetEnemy : _targetEnemy
+//Create Card Function
+var _createCard = function(_info, _targetEnemy) {
+    
+    instance_create_layer(ROOM_CENTER.x, ROOM_CENTER.y, "Cards", oCardAttack, {
+        info : _info.info,
     });
+    
+    
 }
 
-//Play Combo
+//Play Combo Or Actions
 if enemyKaos == undefined and playerKaos == undefined
 {
     playerFirst = choose(true,false);
-    alarm[1] = 5; //10 
+    d_alarm[1] = 5; //10 
 }
+
 
 //Play Players Card
 if (playerFirst or enemyKaos == undefined) and playerKaos != undefined
 {
     //Create Card
-    _createKaos(playerKaos,room_height+sprite_get_height(sCardBlank),true);
+    _createCard(playerKaos,true);
     
     //Reset Kaos
     playerKaos = undefined;
@@ -33,13 +31,13 @@ if (playerFirst or enemyKaos == undefined) and playerKaos != undefined
 	exit;
 }
 
-
 //Play Enemies
 if (!playerFirst or playerKaos == undefined) and enemyKaos != undefined
 {
     //Create Card
-    _createKaos(enemyKaos,-sprite_get_height(sCardBlank),false);
+    _createCard(enemyKaos,false);
     
     //Reset Kaos
     enemyKaos = undefined;
 }
+

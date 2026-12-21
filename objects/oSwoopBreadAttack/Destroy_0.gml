@@ -10,7 +10,8 @@ for (var i = 0; i < 5; i++) {
     {
         instance_create_depth(-10,-10,depth-1,oSwoopBirdAttack,{
             targetEnemy : _targetEnemy,
-            value : ceil(value/2)
+            value : ceil(value/2),
+            card : card
         })
     }
     

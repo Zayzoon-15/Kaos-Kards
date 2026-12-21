@@ -1,3 +1,13 @@
+if positionEaseMethod == EASE_METHOD.LERP {
+    x = lerp_dt(x, targetX, .3);
+    y = lerp_dt(y, targetY, .3);
+} else {
+    xspd = spring(x, xspd, targetX, .5, .3); //.5, .3
+    yspd = spring(y, yspd, targetY, .5, .3);
+    x += xspd;
+    y += yspd;
+}
+
 //Get Values
 var _hp = target == "Player" ? global.playerHp : global.enemyHp;
 var _tempHp = target == "Player" ? global.playerTempHp : global.enemyTempHp;
@@ -5,11 +15,11 @@ targetMap = target == "Player" ? playerEffects : enemyEffects;
 maxHp = target == "Player" ? global.playerMaxHp : global.enemyMaxHp;
 
 //Set Values
-hp = lerp(hp,_hp,.2);
-tempHp = lerp(tempHp,_tempHp,.2);
+hp = lerp_dt(hp,_hp,.2);
+tempHp = lerp_dt(tempHp,_tempHp,.2);
 
 //Lerp Angle
-angle = lerp(angle,0,.2);
+angle = lerp_dt(angle,0,.2);
 
 #region Info Box
 

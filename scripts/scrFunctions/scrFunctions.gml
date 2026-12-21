@@ -181,7 +181,7 @@ function broadcastSequence(_message,_func)
 function timeSourceCreate(_time,_action,_args = [],_units = time_source_units_seconds)
 {
     //Create Time Source Object
-    instance_create_depth(0, 0, 0, oTimeSource, {
+    return instance_create_depth(0, 0, 0, oTimeSource, {
         time : _time,
         timeUnits : _units,
         action : _action,

@@ -3,6 +3,7 @@
 #macro COMBO_MULT 1 
 #macro CARD_SHOW_SPD 70
 #macro CARD_ATTACK_SPD 30
+#macro EMPTY_COMBO  "empty"
 
 //Ui
 #macro UIBOX_RAD 10//4

@@ -240,8 +240,9 @@ shadowSize = lerp_dt(shadowSize, shadowTargetSize, .2);
 shadowAlpha = lerp_dt(shadowAlpha, shadowTargetAlpha, .3);
 
 //Reduce Flash
-if flashAlpha > 0 {
-    flashAlpha -= delta(flashSpd);
-}
+flashAlpha = approach(flashAlpha, flashTarget, flashSpd);
+//if flashAlpha > 0 {
+    //flashAlpha -= delta(flashSpd);
+//}
 
 #endregion

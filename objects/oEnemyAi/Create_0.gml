@@ -1,7 +1,6 @@
 //Get Info
 info = global.currentEnemy;
 ai = structMerge(info.difficulty,info.strat,false);
-print(ai);
 
 //Setup Vars
 goal = "ATTACK";
@@ -298,16 +297,13 @@ _addCard = function(_slotId,_info,_used = false,_disabled = false)
         _cardValue = _info.dice + irandom_range(_info.card.range[0],_info.card.range[1]);
     }
     
-    //Get Inst
-    var _slotInst = _slotId != 0 ? oActionSlot : oSpecialSlot;
-
     //Get Pos
     var _x, _y;
     switch (_slotId) {
-    	case 0: _x = 160; _y = 512; break;
-    	case 1: _x = 440; _y = 360; break;
-    	case 2: _x = 640; _y = 360; break;
-    	case 3: _x = 840; _y = 360; break;
+    	case 0: _x = 160; _y = 504; break;
+    	case 1: _x = 440; _y = 352; break;
+    	case 2: _x = 640; _y = 352; break;
+    	case 3: _x = 840; _y = 352; break;
     }
     
     //Skipped
@@ -340,7 +336,7 @@ _addCard = function(_slotId,_info,_used = false,_disabled = false)
         { 
             addEnemyAction(_info.card,_cardValue,_slotId);
         } else addEnemyKaos(_info.card);
-    }
+    } 
     
 }
 

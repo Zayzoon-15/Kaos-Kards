@@ -1,3 +1,5 @@
+deltaAlarmSetup();
+
 //Combo
 playerComboDone = false;
 
@@ -13,7 +15,7 @@ timeBetweenCards = 70;
 
 //Start Kaos
 kaosOver = false;
-alarm[0] = 50;
+d_alarm[0] = 50;
 
 //Functions
 getXPos = function(_index)

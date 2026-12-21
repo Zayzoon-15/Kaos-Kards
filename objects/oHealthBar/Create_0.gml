@@ -3,6 +3,13 @@ if image_xscale == 1 then flipped = false; else flipped = true;
 if flipped then sprite_index = sHealthBarFlipped; else sprite_index = sHealthBar;
 image_xscale = 1;
 
+//Position
+targetX = x;
+targetY = y;
+xspd = 0;
+yspd = 0;
+positionEaseMethod = EASE_METHOD.SPRING;
+
 //Health
 hp = target == "Player" ? global.playerHp : global.enemyHp;
 tempHp = target == "Player" ? global.playerTempHp : global.enemyTempHp;

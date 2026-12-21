@@ -5,7 +5,7 @@
 if global.playerHp <= 0 or global.enemyHp <= 0
 {
 	//Sound
-	if instance_exists(oParAttacks) or instance_exists(oAttackCard)
+	if instance_exists(oParAttacks) or instance_exists(oCardAttack)
 	{
 		audioPlaySfx([snStars1,snStars2]);
 	}
@@ -19,7 +19,7 @@ if global.playerHp <= 0 or global.enemyHp <= 0
 	}
 	
 	//Destroy Cards
-	with oAttackCard
+	with oCardAttack
 	{
 		effectStar(x,y,10,false,20,25);
 		instance_destroy();

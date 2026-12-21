@@ -6,13 +6,13 @@ if gameover and alpha >= .9
 }
 
 //No Fxs
-if fxLayer == undefined then exit;
+if fxLayer == undefined or pixelAmount <= 0.01 then exit;
 
 //Get Params
 var _params_struct = fx_get_parameters(fxLayer);
 
 //Set Params
-pixelAmount = lerp(pixelAmount,0,.08);
+pixelAmount = lerp_dt(pixelAmount,0,.08);
 _params_struct.g_CellSize = pixelAmount;
 
 //Apply Params

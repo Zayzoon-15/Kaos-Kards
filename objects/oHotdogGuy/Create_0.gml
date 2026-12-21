@@ -1,10 +1,10 @@
 //Set Position
-var _offset = playerId == 0 ? 250 : -250; 
-x = ROOM_CENTER.x + _offset;
-y = ROOM_CENTER.y + 80;
+//var _offset = playerId == 0 ? 250 : -250; 
+//x = ROOM_CENTER.x + _offset;
+//y = ROOM_CENTER.y + 80;
 
 //Star Effect
-effectStar(x,y-sprite_height/2,15,playerId == 0);
+//effectStar(x,y-sprite_height/2,15,playerId == 0);
 
 //Hotdog
 hotdogImage = 0;
@@ -26,7 +26,7 @@ eatFood = function()
     
     ate ++;
     
-    effectNumber(x,y,1);
+    effectNumber(x,y,1,"heal");
 }
 
 missedFood = function()
@@ -38,6 +38,6 @@ missedFood = function()
         sprite_index = sHotdogGuySad;
     }
     
-    effectNumber(x,y,-1);
+    effectNumber(x,y,-1,"damage");
 }
     

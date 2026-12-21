@@ -131,9 +131,10 @@ function FiggySetup() {
 		});
 		Figgy.Button("Give Card",function(){
 			
-			if struct_exists(actionCards,global.debugCard)
+            var _act = static_get(CardsAction);
+			if struct_exists(_act,global.debugCard)
 			{
-				var _card = struct_get_variable(actionCards,global.debugCard);
+				var _card = struct_get_variable(_act,global.debugCard);
 				array_insert(playerDeck,0,_card);
 				
 				//Give Deck Cards
@@ -148,9 +149,10 @@ function FiggySetup() {
 				exit;
 			}
 			
-			if struct_exists(kaosCards,global.debugCard)
+             var _kaos = static_get(CardsKaos);
+			if struct_exists(_kaos,global.debugCard)
 			{
-				var _card = struct_get_variable(kaosCards,global.debugCard);
+				var _card = struct_get_variable(_kaos,global.debugCard);
 				array_insert(playerDeck,0,_card);
 				
 				//Give Deck Cards
@@ -165,9 +167,10 @@ function FiggySetup() {
 				exit;
 			}
 			
-			if struct_exists(diceCards,global.debugCard)
+            var _dice = static_get(CardsDice);
+			if struct_exists(_dice,global.debugCard)
 			{
-				var _card = struct_get_variable(diceCards,global.debugCard);
+				var _card = struct_get_variable(_dice,global.debugCard);
 				array_insert(playerDeck,0,_card);
 				
 				//Give Deck Cards

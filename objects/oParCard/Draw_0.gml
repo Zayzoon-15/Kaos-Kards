@@ -1,7 +1,7 @@
 //Set Shake
 drawShakeX = random_range(-1,1)*shake;
 drawShakeY = random_range(-1,1)*shake;
-shake = lerp(shake,0,.3);
+shake = lerp_dt(shake,shakeTarget,shakeEase);
 
 //Get XScale Based On 3d Flip
 drawXScale = global.cardFlip ? cos(degtorad(card3dRot)) : 1;

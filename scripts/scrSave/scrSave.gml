@@ -86,16 +86,16 @@ function SaveFile()
                 var _struct = {};
                 switch (_card.type) {
                 	case CARDTYPES.ACTION: 
-                        _struct = CardsAction;
-                        _keys = static_get(CardsAction);
+                        _struct = static_get(CardsAction);
+                        _keys = struct_get_names(_struct);
                     break;
                 	case CARDTYPES.KAOS: 
-                        _struct = CardsKaos;
-                        _keys = static_get(CardsKaos);
+                        _struct = static_get(CardsKaos);
+                        _keys = struct_get_names(_struct);
                     break;
                 	case CARDTYPES.DICE: 
-                        _struct = CardsDice;
-                        _keys = static_get(CardsDice);
+                        _struct = static_get(CardsDice);
+                        _keys = struct_get_names(_struct);
                     break;
                 }
                 
@@ -196,9 +196,9 @@ function SaveFile()
                 //Get Correct Struct
                 var _struct = {};
                 switch (_card.type) {
-                	case CARDTYPES.ACTION: _struct = actionCards; break;
-                	case CARDTYPES.KAOS: _struct = kaosCards; break;
-                	case CARDTYPES.DICE: _struct = diceCards; break;
+                	case CARDTYPES.ACTION: _struct = static_get(CardsAction); break;
+                	case CARDTYPES.KAOS: _struct = static_get(CardsKaos);; break;
+                	case CARDTYPES.DICE: _struct = static_get(CardsDice); break;
                 }
                 
                 //Put Card In Deck

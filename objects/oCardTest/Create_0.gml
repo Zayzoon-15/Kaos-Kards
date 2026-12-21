@@ -11,7 +11,8 @@ grabbable = false;
 scaleEaseMethod = EASE_METHOD.SPRING;
 positionEaseMethod = EASE_METHOD.SPRING;
 
-//Move Card Down
+//Move Card
+x = ROOM_CENTER.x;
 y = targetEnemy ? room_height + sprite_height : -sprite_height;
 
 //Fire Action

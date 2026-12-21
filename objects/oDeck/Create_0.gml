@@ -36,7 +36,7 @@ sprite_index = global.currentDeck.sprite;
 
 //Deck Info
 shuffleDeck = false;
-deck = array_concat(global.playerFullDeck,[]);
+deck = array_concat(playerDeck,[]);
 placedCards = [];
 drawTime = 10;
 

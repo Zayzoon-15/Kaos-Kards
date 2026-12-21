@@ -3,7 +3,9 @@ function CardsKaos() {
 	static Swoop = new createCardKaos("Swoop", "Targets either the enemy or the player and causes a swarm of birds to attack", sCardSwoop);
 	Swoop.use = function(_card = oAttackCard, _targetEnemy = false) {
         //Create Bread Attack
-    	instance_create_layer(_card.x,_card.y-150,"Attacks",oSwoopChoose);
+    	instance_create_layer(_card.x,_card.y-150,"Attacks",oSwoopChoose,{
+            card : _card,
+        });
     	
     	//Juice
     	_card.juice(true);
@@ -153,7 +155,8 @@ function CardsKaos() {
     	var _offset = sprite_get_width(sRpsChoice) * 2;
     	for (var i = 0; i < 3; ++i) {	
     	    instance_create_layer(ROOM_CENTER.x + (_offset*(i-1)),ROOM_CENTER.y,"Attacks",oRpsChoice,{
-    			choiceId : i
+    			choiceId : i,
+                card : _card
     		});
     	}
     	
@@ -167,7 +170,9 @@ function CardsKaos() {
 	static Brawl = new createCardKaos("Retro Brawler Card", "Play smash bros bro lets smash rn bro >:D", sCardBrawl);
 	Brawl.use = function(_card = oAttackCard, _targetEnemy = false) {
         //Create Map
-    	instance_create_layer(_card.x,_card.bbox_top+45,"Effects",oBrawlSetup);
+    	instance_create_layer(_card.x,_card.bbox_top+45,"Effects",oBrawlSetup, {
+            card : _card
+        });
     	
     	//Change Pos
     	_card.placedY += 50;
@@ -207,10 +212,12 @@ function CardsKaos() {
 	Hotdog.use = function(_card = oAttackCard, _targetEnemy = false) {
         
         //Create Map
-        //instance_create_depth(0,0,depth + 1,oHotdog_old);
+        instance_create_depth(0,0,depth + 1,oHotdog,{
+            card : _card
+        });
     	
-    	//Change Pos
-    	//targetY = room_height - (sprite_get_height(sCardBlank)/2 + 30);
+        //Change Pos
+    	_card.placedY = room_height - (sprite_get_height(sCardBlank)/2 + 30);
 	}
 	
 	static BrokenDefense = new createCardKaos("Broken Defense", "Gain  [m]100%[/]  of [g]max health[/] as [b]shield[/] but reduce [g]max health[/] by a random amount", sCardBrokenDefense);
@@ -255,7 +262,37 @@ function CardsKaos() {
 	
 	static Vampire = new createCardKaos("Vampire", "Halfs all card values and applies them to the next round", sCardVampire);
 	Vampire.use = function(_card = oAttackCard, _targetEnemy = false) {
-		
+        //Show Message
+        var _string = _targetEnemy ? "Player" : "Enemy";
+    	createAlertMessage($"All {_string} Card Values Halfed");
+        
+        //Get Values
+        var _values = [0,0,0];
+        for (var i = 1; i < ds_list_size(playerActions); i++) {
+            if ds_list_find_value(playerActions,i) != undefined
+            {
+            	var _foundCard = ds_list_find_value(playerActions,i);
+                
+                _values[i-1] = floor(_foundCard.value/2);
+                
+                var _newCard = _foundCard;
+                _foundCard.value -= _values[i-1];
+                ds_list_set(playerActions,i,_newCard);
+            }
+        }
+        
+        //Create Vampire Card
+        instance_create_depth(room_width/2,490,300,oVampire,{
+            card : _card,
+            values : _values,
+            targetEnemy : _targetEnemy
+        });
+    	
+    	//Juice
+    	_card.juice(true,true);
+        
+        //Finish
+        timeSourceCreate(1.5,eventKaosCardDone);
 	}
 	
 	static Sugar = new createCardKaos("Sugar Rush", "Makes all your cards [o]faster[/] by a random amount for the current round[s][lg](cards will be weaker after speeds are changed)", sCardSugar);

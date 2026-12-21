@@ -174,7 +174,7 @@ audio_group_load(agVoice);
 
 //Load Save
 SaveFile(); //Setup Save File System
-//SaveFile.GameLoad();
+SaveFile.GameLoad();
 SaveFile.SettingsLoad();
 
 //Set Window

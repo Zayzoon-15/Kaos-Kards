@@ -59,11 +59,16 @@ drawShakeY = 0; //The shake of the card on the y scale
 //Depth
 startDepth = depth;
 
-//Effects
-shake = 0;
+//Flash
 flashAlpha = 0;
+flashTarget = 0;
 flashColor = c_white;
 flashSpd = .05;
+
+//Shake
+shake = 0;
+shakeTarget = 0;
+shakeEase = .3;
 
 //Shadow
 drawShadow = true;

@@ -1,25 +1,13 @@
 ///@desc Place Cards
 
-print("KAOS START NORMAL CARD");
-
-#region --- Functions ---
-
-//Combo
 var _createCombo = function(_card,_targetEnemy)
 {
-    //Position
-    var _startY = _targetEnemy ? room_height+sprite_get_height(sCardBlank) : -sprite_get_height(sCardBlank);
-    var _targetY = _targetEnemy ? room_height - yOffset : yOffset;
-    
-    //Change Value
-    _card.value *= global.valueMult;
-    
     //Create Cards
     for (var i = 0; i < 3; i++) {
-        instance_create_layer(room_width/2,_startY,"Cards",oAttackCard,{
-            card : _card,
-            targetX : getXPos(i),
-            targetY : _targetY,
+        var _inst = instance_create_layer(getXPos(i),_targetEnemy ? room_height - yOffset : yOffset,"Cards",oAttackCard,{
+            info : _card.info,
+            value : _card.value,
+            cardPlacement : _card.index,
             targetEnemy : _targetEnemy,
             combo : true,
             cardId : i
@@ -28,14 +16,8 @@ var _createCombo = function(_card,_targetEnemy)
 
 }
 
-//Normal Cards (Creates ALL the cards for the player or enemy)
-var _createNormalCards = function(_targetEnemy = true)
+var _createCards = function(_targetEnemy = true)
 {
-    //Position
-    var _x = ROOM_CENTER.x;
-    var _y = _targetEnemy ? room_height+sprite_get_height(sCardBlank) : -sprite_get_height(sCardBlank);
-    var _targetY = _targetEnemy ? room_height - yOffset : yOffset;
-    
     //Setup
     var _list = _targetEnemy ? playerActions : enemyActions;
     var _totalTime = 0;
@@ -48,9 +30,6 @@ var _createNormalCards = function(_targetEnemy = true)
         //Create Card
         if _card != undefined and _card != 0
         {
-            //Change Value
-            _card.value *= global.valueMult;
-            
             //Get Speed
             var _speed = _card.info.showSpd * (_targetEnemy ? global.cardsSpeed.player : global.cardsSpeed.enemy);
             var _showTime = _speed + (40 * (i-1));
@@ -60,38 +39,35 @@ var _createNormalCards = function(_targetEnemy = true)
             print($"CARDPLAYED: {_card.info.name}",$"TARGET ENEMY: {_targetEnemy}",$"SPEED: {_speed}",$"SHOW TIME: {_showTime}",$"VALUE: {_card.value}");
             
             //Create Cards Later Based On Speed
-            timeSourceCreate(_showTime,function(){
+            timeSourceCreate(_showTime,function(_x,_y,_targetEnemy,_card,_index){
                 
-                instance_create_layer(argument[0],argument[1],"Cards",oAttackCard,{
-                    targetX : argument[2],
-                    targetY : argument[3],
-                    targetEnemy : argument[4],
-                    card : argument[5],
-                    cardId : argument[6]
+                instance_create_layer(_x,_y,"Cards",oCardAttack,{
+                    targetEnemy : _targetEnemy,
+                    info : _card.info,
+                    value : _card.value,
+                    cardPlacement : _card.index,
+                    cardId : _index
                 });
                 
-                
-            },[_x,_y,getXPos(i-1),_targetY,_targetEnemy,_card,i-1],time_source_units_frames);
+            },[getXPos(i-1),_targetEnemy ? room_height - yOffset : yOffset,_targetEnemy,_card,i-1],time_source_units_frames);
         }
         
     }
     
     //End Kaos
-    alarm[2] = _totalTime/2 + 30;
+    d_alarm[2] = _totalTime/2 + 30;
 }
-
-#endregion
 
 
 //Play Normal Cards
 if !ds_list_find_value(playerActions,0) and !ds_list_find_value(enemyActions,0)
 {
-    _createNormalCards(true);
-    _createNormalCards(false);
+    _createCards(true);
+    _createCards(false);
 }
 
 
-//Play Player
+//Play Player Combo
 if (playerFirst or !ds_list_find_value(enemyActions,0)) and ds_list_find_value(playerActions,0)
 {
 	//Set Combo Value
@@ -114,7 +90,7 @@ if (playerFirst or !ds_list_find_value(enemyActions,0)) and ds_list_find_value(p
 	exit;
 } 
 
-//Play Enemy
+//Play Enemy Combo
 if (!playerFirst or !ds_list_find_value(playerActions,0)) and ds_list_find_value(enemyActions,0)
 {
 	//Set Combo Value

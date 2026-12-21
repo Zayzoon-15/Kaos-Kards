@@ -7,10 +7,17 @@ with oAttackEffect
 	if info.type == EFFECT_TYPE.HARM and !effectDone then _attcksExists = true;
 }
 
+//Cards Still Not Used
+with oCardAttack {
+    if !disabled and !usedAct {
+        _attcksExists = true;
+    }
+}
+
 //Loop Again If There Are Attacks Left
 if _attcksExists
 {
-	alarm[2] = 20;
+	d_alarm[2] = 30;
 	exit;
 }
 
@@ -22,4 +29,4 @@ audioPlaySfx(snRoundEnd);
 kaosOver = true;
 
 //Create Button
-alarm[3] = 30;
+d_alarm[3] = 30;
