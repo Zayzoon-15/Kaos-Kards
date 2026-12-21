@@ -20,7 +20,7 @@ moveToDir(13);
 card.juice(true);
 
 //Reduce Value
-value *= .4;
+value *= .8;
 value = clamp(value,1,99);
 
 //Create More Bread

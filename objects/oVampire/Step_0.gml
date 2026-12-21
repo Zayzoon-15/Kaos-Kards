@@ -71,10 +71,16 @@ if grabbed
         targetY = ystart - 8;
         shadowY = lerp(shadowY,15,.2);
         shadowSize = lerp(shadowSize,0.08,.2);
+        
+        //Depth
+        depth = startDepth - 20;
     } else {
         targetY = ystart;
         shadowY = lerp(shadowY,8,.2);
         shadowSize = lerp(shadowSize,0.1,.2);
+        
+        //Depth
+        depth = startDepth;
     }
     
     
@@ -93,9 +99,6 @@ if grabbed
     var _angle = xprevious - x;
     sineTime += .02;
     image_angle = lerp(image_angle,_angle+sineWave(sineTime,5,5,0),.2); //current_time/1000
-    
-    //Depth
-    depth = startDepth;
     
     //Info Box
     if canGrab then drawCardText(info);

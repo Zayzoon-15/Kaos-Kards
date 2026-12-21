@@ -281,6 +281,7 @@ function SaveFile()
         
         //DEBUG
         struct_set(_saveData,"GameVer",global.showGameVer);
+        struct_set(_saveData,"DebugStats",global.showDebugStats);
         
         //Audio
         struct_set(_saveData,"MasterVol",global.masterVol);
@@ -346,6 +347,7 @@ function SaveFile()
         
         //DEBUG
         global.showGameVer = struct_get_variable(_saveData,"GameVer",true);
+        global.showDebugStats = struct_get_variable(_saveData,"DebugStats",false);
         
         //Audio
         global.masterVol = struct_get_variable(_saveData,"MasterVol",50);

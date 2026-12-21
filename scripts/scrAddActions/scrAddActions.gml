@@ -15,6 +15,8 @@ function addPlayerAction(_card)
         };
     }
     
+    print("Action Added", _struct);
+    
     //Add To List
     ds_list_set(playerActions,_card.slot.slotId,_struct);
 }
@@ -30,13 +32,14 @@ function addPlayerKaos(_card)
     {
         _struct = {
             info : info,
-            value : currentValue,
-            index : index
+            value : undefined,
+            index : -1
         };
     }
     
     //Add To List
     playerKaos = _struct;
+    print("Player Kaos Added", playerKaos);
 }
 
 #endregion
@@ -57,6 +60,8 @@ function addEnemyAction(_info,_value,_pos)
         value : _value,
         index : -1
     }
+    
+    print("Enemy Action Added", _struct);
     
     //Add To List
     ds_list_set(enemyActions,_pos,_struct);

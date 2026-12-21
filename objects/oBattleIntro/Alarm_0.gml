@@ -2,9 +2,9 @@
 
 var _time = 50;
 
-TweenFire(self,EaseOutCubic,TWEEN_MODE_ONCE,false,0,_time,"enemyShake",0,8);
-TweenFire(self,EaseLinear,TWEEN_MODE_ONCE,false,0,_time,"enemyXScale",enemyXScale,2);
-TweenFire(self,EaseLinear,TWEEN_MODE_ONCE,false,0,_time,"enemyYScale",enemyYScale,2);
-TweenFire(self,EaseLinear,TWEEN_MODE_ONCE,false,0,_time,"flashAlpha",0,.5);
+TweenFire(self,EaseOutCubic,TWEEN_MODE_ONCE,true,0,_time/60,"enemyShake",0,8);
+TweenFire(self,EaseLinear,TWEEN_MODE_ONCE,true,0,_time/60,"enemyXScale",enemyXScale,2);
+TweenFire(self,EaseLinear,TWEEN_MODE_ONCE,true,0,_time/60,"enemyYScale",enemyYScale,2);
+TweenFire(self,EaseLinear,TWEEN_MODE_ONCE,true,0,_time/60,"flashAlpha",0,.5);
 
-alarm[1] = _time;
+d_alarm[1] = _time;

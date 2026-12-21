@@ -1,3 +1,5 @@
+deltaAlarmSetup();
+
 //Set Menu
 global.menuOpen = true;
 audioPlaySong(noone);
@@ -7,15 +9,15 @@ var _delay = 30;
 
 //Ease In
 easeTime = 0;
-TweenFire(self,EaseOutBack,TWEEN_MODE_ONCE,false,_delay,60,"easeTime",0,1);
+TweenFire(self,EaseOutBack,TWEEN_MODE_ONCE,true,_delay/60,1,"easeTime",0,1);
 
 //Bg
 bgAlpha = 0;
 cardAlpha = 0;
 cardsX = 0;
 cardsY = 0;
-TweenFire(self,EaseOutCubic,TWEEN_MODE_ONCE,false,_delay,60,"bgAlpha",0,1);
-TweenFire(self,EaseLinear,TWEEN_MODE_ONCE,false,_delay,60,"cardAlpha",0,1);
+TweenFire(self,EaseOutCubic,TWEEN_MODE_ONCE,true,_delay/60,1,"bgAlpha",0,1);
+TweenFire(self,EaseLinear,TWEEN_MODE_ONCE,true,_delay/60,1,"cardAlpha",0,1);
 
 //Flash
 flashAlpha = 0;
@@ -37,11 +39,11 @@ anims.play("idle");
 
 //Intro Animation
 var _time = 60;
-TweenFire(self,EaseOutCubic,TWEEN_MODE_ONCE,false,_delay,_time,"enemyX",enemyX,ROOM_CENTER.x - 100);
-TweenFire(self,EaseOutBack,TWEEN_MODE_ONCE,false,_delay,_time,"enemyY",enemyY,ROOM_CENTER.y);
-TweenFire(self,EaseOutBack,TWEEN_MODE_ONCE,false,_delay,_time,"enemyXScale",enemyXScale,1.5);
-TweenFire(self,EaseOutBack,TWEEN_MODE_ONCE,false,_delay,_time,"enemyYScale",enemyYScale,1.5);
-alarm[0] = _time+_delay+20;
+TweenFire(self,EaseOutCubic,TWEEN_MODE_ONCE,true,_delay/60,_time/60,"enemyX",enemyX,ROOM_CENTER.x - 100);
+TweenFire(self,EaseOutBack,TWEEN_MODE_ONCE,true,_delay/60,_time/60,"enemyY",enemyY,ROOM_CENTER.y);
+TweenFire(self,EaseOutBack,TWEEN_MODE_ONCE,true,_delay/60,_time/60,"enemyXScale",enemyXScale,1.5);
+TweenFire(self,EaseOutBack,TWEEN_MODE_ONCE,true,_delay/60,_time/60,"enemyYScale",enemyYScale,1.5);
+d_alarm[0] = _time+_delay+20;
 
 //Sound
 timeSourceCreate(_delay+10,function(){

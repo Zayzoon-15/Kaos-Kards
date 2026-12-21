@@ -41,7 +41,7 @@ var _enemyShake = new Vector2(
     random_range(-1,1) * enemyShake,
     random_range(-1,1) * enemyShake
 );
-enemyShake = lerp(enemyShake,0,.2);
+enemyShake = lerp_dt(enemyShake,0,.2);
 
 //Draw Enemy Shadow
 var _shadowScale = .02;

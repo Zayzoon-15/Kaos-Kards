@@ -14,7 +14,7 @@ enum CARDACT_GENRES {
 }
 
 
-function createCardAction(_name = "Name",_desc = "Description",_sprite = sCardBlank,_range = [1, 6],_showSpd = CARD_SHOW_SPD,_attackSpd = CARD_ATTACK_SPD,_genre = CARDACT_GENRES.ATTACK,_uses = NaN, _banned = false) constructor {
+function createCardAction(_name = "Name",_desc = "Description",_sprite = sCardBlank,_range = [1, 6],_showSpd = 0,_attackSpd = 0,_genre = CARDACT_GENRES.ATTACK,_uses = NaN, _banned = false) constructor {
     
     //Info
     name = _name;
@@ -30,8 +30,8 @@ function createCardAction(_name = "Name",_desc = "Description",_sprite = sCardBl
     
     //Stats
     range = _range;
-    showSpd = _showSpd;
-    attackSpd = _attackSpd;
+    showSpd = CARD_SHOW_SPD + _showSpd;
+    attackSpd = CARD_ATTACK_SPD + _attackSpd;
     
     //Placement
     global.deckPlacementId ++;   

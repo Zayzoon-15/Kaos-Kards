@@ -15,57 +15,74 @@ enemyInfo = {
     
     dog : new Enemy.Create("Dog the Duck",
         sDog, Enemy.Anims(2,2,2,2,2), Enemy.Dialogue(),
-        Enemy.Difficulty(.1,.2,100,.62,.6),
+        Enemy.Difficulty(.1,.2,100,.7,.85),
         [
-            CardsAction.Heal
+            CardsAction.Heal,CardsAction.Heal,
+            CardsAction.Shield, CardsAction.Shield,
+            CardsAction.Bread, CardsAction.Bread, CardsAction.Bread,
+            CardsAction.Slash, CardsAction.Slash,
+            
         ],
         [CardsKaos.Swoop],
-        Enemy.Strat(.7,0.3,0.3,.6,1.3), [CardsAction.Heal],
+        Enemy.Strat(.8,0.2,0.2,.4,.8), [CardsAction.Heal],
         [], [], 1
     ),
     
     cock : new Enemy.Create("Cock the Bug",
         sCock, Enemy.Anims(), Enemy.Dialogue(),
-        Enemy.Difficulty(.1,.2,100,.62,.6),
+        Enemy.Difficulty(.1,.2,95,.8,.85),
         [
-            CardsAction.Heal
+            CardsAction.Heal,CardsAction.Heal,
+            CardsAction.Shield, CardsAction.Shield,
+            CardsAction.Bread, CardsAction.Bread, CardsAction.Bread,
+            CardsAction.Punch, CardsAction.Punch,
         ],
-        [CardsKaos.Swoop],
-        Enemy.Strat(.7,0.3,0.3,.6,1.3), [CardsAction.Heal],
+        [CardsKaos.Destroy],
+        Enemy.Strat(.5,.6,.7,.4,.4), [CardsAction.Heal],
         [], [], 1
     ),
     
     angel : new Enemy.Create("Angel the Juvenile",
         sAngel, Enemy.Anims(), Enemy.Dialogue(),
-        Enemy.Difficulty(.1,.2,100,.62,.6),
+        Enemy.Difficulty(.2,.4,100,.85,.9),
         [
-            CardsAction.Heal
+            CardsAction.Heal,CardsAction.Burger,
+            CardsAction.Shield, CardsAction.Shield,
+            CardsAction.FlaminAce, CardsAction.FlaminAce, CardsAction.FlaminAce,
+            CardsAction.Punch, CardsAction.Punch,
         ],
-        [CardsKaos.Swoop],
-        Enemy.Strat(.7,0.3,0.3,.6,1.3), [CardsAction.Heal],
+        [CardsKaos.High],
+        Enemy.Strat(.8,.4,.7,.7,.9), [CardsAction.Heal],
         [], [], 1
     ),
     
     alien : new Enemy.Create("Alan the Alien",
         sAlien, Enemy.Anims(), Enemy.Dialogue(),
-        Enemy.Difficulty(.1,.2,100,.62,.6),
+        Enemy.Difficulty(.35,.4,101,.9,.9),
         [
-            CardsAction.Heal
+            CardsAction.Heal,CardsAction.Steak,
+            CardsAction.Shield, CardsAction.Shield,
+            CardsAction.Laser, CardsAction.Laser, CardsAction.Laser,
+            CardsAction.Slash, CardsAction.Slash,
         ],
-        [CardsKaos.Swoop],
-        Enemy.Strat(.7,0.3,0.3,.6,1.3), [CardsAction.Heal],
+        [CardsKaos.Freeze],
+        Enemy.Strat(.6,.5,.7,.4,.8), [CardsAction.Heal],
         [], [], 1
     ),
     
     ///--- BOSS ---///
     beer : new Enemy.Create("Beer the Pickle", 
         sBeer, Enemy.Anims(), Enemy.Dialogue(10,"Bitch"),
-        Enemy.Difficulty(.1,.2,100,.62,.6),
+        Enemy.Difficulty(.5,.6,115,.95,1),
         [
-            CardsAction.Heal
+            CardsAction.Heal,CardsAction.Heal,
+            CardsAction.Shield, CardsAction.Shield,
+            CardsAction.Laser, CardsAction.Laser, CardsAction.Laser,
+            CardsAction.Punch, CardsAction.Punch, CardsAction.Punch,
+            CardsAction.Bread, CardsAction.FlaminAce,
         ],
-        [CardsKaos.Swoop],
-        Enemy.Strat(.7,0.3,0.3,.6,1.3), [CardsAction.Heal],
+        [CardsKaos.Swoop, CardsKaos.High],
+        Enemy.Strat(.6,.5,.7,.4,.6), [CardsAction.Heal],
         [], [], 1
     ),
     
@@ -77,14 +94,15 @@ enemyInfo = {
     
     handsy : new Enemy.Create("Handsy the Hand",
         sHandsy, Enemy.Anims(), Enemy.Dialogue(5,"Wah wah wah, wah wah wah wah >:)","Wah wah wah! >:D","Wah wah... :("),
-        Enemy.Difficulty(.1,.2,100,.62,.6),
+        Enemy.Difficulty(.6,.9,100,.95,1),
         [
-            CardsAction.Heal
+            CardsAction.Heal,CardsAction.Heal,
+            CardsAction.Shield, CardsAction.Shield,
+            CardsAction.Punch, CardsAction.Punch, CardsAction.Punch,
+            CardsAction.Ghost, CardsAction.Ghost,
         ],
-        [CardsKaos.Swoop],
-        Enemy.Strat(.7,0.3,0.3,.6,1.3), [CardsAction.Heal],
-        [], [], 1
-    ),
+        [CardsKaos.Rps],
+        Enemy.Strat(.6,.5,.7,.4,.5), [CardsAction.Heal]),
     
     ///--- BOSS ---///
     chud : new Enemy.Create("Ichiro Uzumaki the Chud",
@@ -92,13 +110,16 @@ enemyInfo = {
             kaosHotDogStart: Enemy.AnimClip(8,13,false,"idle"),
             kaosHotDogLose : Enemy.AnimClip(21,3,true)
         }), Enemy.Dialogue(),
-        Enemy.Difficulty(.1,.2,100,.62,.6),
+        Enemy.Difficulty(.85,1,125,1.2,1.1),
         [
-            CardsAction.Heal
+            CardsAction.Heal,CardsAction.Steak,
+            CardsAction.Shield, CardsAction.Taunt,
+            CardsAction.Laser, CardsAction.Laser, CardsAction.Laser,
+            CardsAction.Punch, CardsAction.Punch,
         ],
-        [CardsKaos.Swoop],
-        Enemy.Strat(.7,0.3,0.3,.6,1.3), [CardsAction.Heal],
-        [], [], 1),
+        [CardsKaos.Brawl],
+        Enemy.Strat(.7,.5,.8,.3,.7), [CardsAction.Heal],
+        [], [], 1, undefined, ["ChudIntro",["ChudKaos1","ChudKaos2"],"ChudMini"], sgBattleIntroChud),
     
     #endregion
     
@@ -108,13 +129,16 @@ enemyInfo = {
     
     bones : new Enemy.Create("Jones the Living Bones",
         sBones, Enemy.Anims(), Enemy.Dialogue(),
-        Enemy.Difficulty(.1,.2,100,.62,.6),
+        Enemy.Difficulty(1,5,135,3,2),
         [
-            CardsAction.Heal
+            CardsAction.Heal,CardsAction.Heal,
+            CardsAction.Shield,
+            CardsAction.FlaminAce, CardsAction.FlaminAce, CardsAction.FlaminAce,
+            CardsAction.JerryCan, CardsAction.JerryCan,
+            CardsAction.Mirror,
         ],
-        [CardsKaos.Swoop],
-        Enemy.Strat(.7,0.3,0.3,.6,1.3), [CardsAction.Heal],
-        [], [], 1),
+        [CardsKaos.Hotdog, CardsKaos.Hotsauce],
+        Enemy.Strat(.95,.6,.8,.4,1), [CardsAction.Heal]),
     
     
     #endregion
@@ -125,64 +149,81 @@ enemyInfo = {
     
     teto : new Enemy.Create("Kasane Teto the UTAU",
         sTeto, Enemy.Anims(2,2,2,2,2), Enemy.Dialogue(5,["Man, FUCK Complex bro","MAN FUCK YOU","MMMMM Bread..."]),
-        Enemy.Difficulty(.1,.2,100,.62,.6),
+        Enemy.Difficulty(.75,1.1,110,1.1,1),
         [
-            CardsAction.Heal
+            CardsAction.Heal, CardsAction.Heal,
+            CardsAction.Steak, CardsAction.Steak,
+            CardsAction.Shield, CardsAction.Shield,
+            CardsAction.Bread, CardsAction.Bread, CardsAction.Bread,
+            CardsAction.Punch, CardsAction.Punch,
         ],
-        [CardsKaos.Swoop],
-        Enemy.Strat(.7,0.3,0.3,.6,1.3), [CardsAction.Heal],
-        [], [], 1),
+        [CardsKaos.Swoop, CardsKaos.Hotdog],
+        Enemy.Strat(.7,.5,.7,.4,.5), [CardsAction.Heal],
+        [EnemyEffects.SendMessage], ["MAN FUCK NODEX"], 3, undefined,
+        ["TetoPrepare","TetoKaos","TetoKaos"]),
     
     jsg : new Enemy.Create("Just Some Guy",
         sJsg, Enemy.Anims(), Enemy.Dialogue(),
-        Enemy.Difficulty(.1,.2,100,.62,.6),
+        Enemy.Difficulty(.7,.6,100,1.1,1),
         [
-            CardsAction.Heal
+            CardsAction.Heal, CardsAction.Heal,
+            CardsAction.Burger,
+            CardsAction.Shield, CardsAction.Shield,
+            CardsAction.Bread, CardsAction.Bread, CardsAction.Bread,
+            CardsAction.Punch, CardsAction.Punch,
         ],
-        [CardsKaos.Swoop],
-        Enemy.Strat(.7,0.3,0.3,.6,1.3), [CardsAction.Heal],
-        [], [], 1
-    ),
+        [CardsKaos.Swoop, CardsKaos.Rps],
+        Enemy.Strat(.7,.5,.7,.4,.7), [CardsAction.Heal]),
     
     pug : new Enemy.Create("Loulou the Pug",
         sPug, {idle : Enemy.AnimClip(0,41,true)}, Enemy.Dialogue(),
-        Enemy.Difficulty(.1,.2,100,.62,.6),
+        Enemy.Difficulty(.2,.2,200,1,.3),
         [
-            CardsAction.Heal
+            CardsAction.Heal, CardsAction.Heal,
+            CardsAction.Shield, CardsAction.Shield, CardsAction.Shield,
+            CardsAction.Bread, CardsAction.Bread, CardsAction.Bread,
+            CardsAction.FlaminAce, CardsAction.FlaminAce,
+            CardsAction.JerryCan, CardsAction.Silence,
+            CardsAction.Perro,
         ],
-        [CardsKaos.Swoop],
-        Enemy.Strat(.7,0.3,0.3,.6,1.3), [CardsAction.Heal],
-        [], [], 1),
+        [CardsKaos.High],
+        Enemy.Strat(), [CardsAction.Heal]),
     
     fungi : new Enemy.Create("Fungi",
         sFungi, {idle : Enemy.AnimClip(0,59,true)}, Enemy.Dialogue(),
-        Enemy.Difficulty(.1,.2,100,.62,.6),
+        Enemy.Difficulty(),
         [
-            CardsAction.Heal
+            CardsAction.Steak, CardsAction.Heal,
+            CardsAction.Shield, CardsAction.Shield, CardsAction.Shield,
+            CardsAction.Silence,
+            CardsAction.Taunt, CardsAction.Taunt,
+            CardsAction.Poison, CardsAction.Poison, CardsAction.Poison,
         ],
         [CardsKaos.Swoop],
-        Enemy.Strat(.7,0.3,0.3,.6,1.3), [CardsAction.Heal],
-        [], [], 1),
+        Enemy.Strat(), [CardsAction.Heal]),
     
     bf : new Enemy.Create("Boyfriend From Fnf",
         sWoah, Enemy.Anims(), Enemy.Dialogue(),
-        Enemy.Difficulty(.1,.2,100,.62,.6),
+        Enemy.Difficulty(.6,2,100,1.5,1.2),
         [
-            CardsAction.Heal
+            CardsAction.Heal, CardsAction.Heal, CardsAction.Burger,
+            CardsAction.Shield, CardsAction.Shield,
+            CardsAction.Taunt, CardsAction.Taunt,
+            CardsAction.FlaminAce, CardsAction.FlaminAce, CardsAction.JerryCan,
+            CardsAction.Punch, CardsAction.Punch,
+            CardsAction.Laser,
         ],
-        [CardsKaos.Swoop],
-        Enemy.Strat(.7,0.3,0.3,.6,1.3), [CardsAction.Heal],
-        [], [], 1),
+        [CardsKaos.Rerun, CardsKaos.Brawl],
+        Enemy.Strat(1.3,.7,.5,.7,.8), [CardsAction.Heal]),
     
     rod : new Enemy.Create("John Rod",
         sRod, Enemy.Anims(), Enemy.Dialogue(),
-        Enemy.Difficulty(.1,.2,100,.62,.6),
+        Enemy.Difficulty(100,100,1000,100,100),
         [
-            CardsAction.Heal
+            CardsAction.Laser
         ],
-        [CardsKaos.Swoop],
-        Enemy.Strat(.7,0.3,0.3,.6,1.3), [CardsAction.Heal],
-        [], [], 1),
+        [CardsKaos.High],
+        Enemy.Strat(10,0,0,0,0), [CardsKaos.Herobrine]),
     
     
     #endregion

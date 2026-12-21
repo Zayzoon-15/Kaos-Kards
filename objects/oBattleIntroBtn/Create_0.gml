@@ -1,7 +1,6 @@
 //Inherit
 event_inherited();
 
-
 //Position
 stickToScreen = true;
 stickToScreenRight = false;
@@ -13,7 +12,7 @@ drawInfo = false;
 //Image
 boxYScaleOffset = .1;
 image_angle = 5;
-TweenEasyFade(0,1,0,30,EaseOutCubic);
+TweenEasyFade(0,1,0,30/60,EaseOutCubic);
 
 //Text
 sizeToText = true;
@@ -23,7 +22,7 @@ text = "Start Battle";
 //Action
 action = function()
 {
-    oBattleIntro.alarm[2] = 20;
+    oBattleIntro.d_alarm[2] = 20;
     
     //Don't Hover
     canHover = false;

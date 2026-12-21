@@ -19,7 +19,7 @@ targetX = x;
 targetY = y;
 
 //Info
-info = struct_copy(kaosCards.vampire);
+info = struct_copy(CardsKaos.Vampire);
 info.desc = $"{info.desc}[s][lg](Currently active)";
 
 //Target Slot

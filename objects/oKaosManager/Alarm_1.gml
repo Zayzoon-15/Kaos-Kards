@@ -32,7 +32,7 @@ var _createCards = function(_targetEnemy = true)
         {
             //Get Speed
             var _speed = _card.info.showSpd * (_targetEnemy ? global.cardsSpeed.player : global.cardsSpeed.enemy);
-            var _showTime = _speed + (40 * (i-1));
+            var _showTime = _speed + (60 * (i-1));
             _totalTime += _showTime;
             
             //PRINT FOR DEBUG
@@ -55,7 +55,7 @@ var _createCards = function(_targetEnemy = true)
     }
     
     //End Kaos
-    d_alarm[2] = _totalTime/2 + 30;
+    d_alarm[2] = _totalTime*.7 + 30;
 }
 
 

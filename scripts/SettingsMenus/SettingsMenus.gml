@@ -104,6 +104,7 @@ function SettingsMenus()
             SettingsButtons.Check("Show Percentage","showPercentage",global.showPercentage);    
             SettingsButtons.Check("Ui Stick To Sides Of Screen","stickUiToScreen",global.stickUiToScreen);
             SettingsButtons.Check("Show Game Version","showGameVer",global.showGameVer);
+            SettingsButtons.Check("Show Performance Stats","showDebugStats",global.showDebugStats);
 
         SettingsButtons.Separator("Gameplay");
             SettingsButtons.Check("Items Stick To Sides Of Screen","stickItemsToScreen",global.stickItemsToScreen);

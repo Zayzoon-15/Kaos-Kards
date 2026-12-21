@@ -79,7 +79,6 @@ function animManager(_info = enemyInfo.dog) constructor {
         //Switch Animation
         if _clip != undefined and ( (_curName != _anim and ignoreTime <= 0) or _overrideAnim )
         {
-            print(_anim, ignoreTime, _ignoreTime, _overrideAnim);
             currentAnim = structMerge({name : _anim}, _clip);
             frame = 0;
             animationEnd = false;

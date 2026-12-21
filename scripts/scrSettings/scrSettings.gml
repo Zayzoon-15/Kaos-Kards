@@ -2,6 +2,7 @@ function initSettings()
 {
     //DEBUG
     global.showGameVer = true;
+    global.showDebugStats = false;
     
     //Window
 	global.window = "Window";

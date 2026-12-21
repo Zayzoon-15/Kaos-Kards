@@ -124,6 +124,7 @@ canMove = true; //If the card can be moved
 showInfo = true;
 ignoreDrag = false; //If the card should ignore the player trying to drag the card instead of waiting for the grab target timer to end
 disabled = false;
+isUi = false; //If the card is a ui element
 
 //Mouse
 hover = false;

@@ -20,7 +20,7 @@ function FiggySetup() {
         Figgy.Button("Break Room",function(){transStart(rBreakRoom)});
         Figgy.Separator("Menus");
         Figgy.Button("Menu",function(){transStart(rTournies)});
-        Figgy.Button("Tourney Selector",function(){transStart(rTourneySelector)});
+        Figgy.Button("Tourney Selector",function(){transStart(rTourneyMenu)});
         Figgy.Button("DeckBuilder",function(){transStart(rDeckBuilder1)});
         Figgy.Separator("Testing");
         Figgy.Button("Test Room",function(){transStart(rTesting)});

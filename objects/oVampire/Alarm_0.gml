@@ -11,7 +11,7 @@ if targetSlotId > 3
 
 //Get Slots
 var _card = noone;
-with oActionSlot
+with oSlot
 {
     if slotId == other.targetSlotId
     {

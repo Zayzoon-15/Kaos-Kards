@@ -52,7 +52,7 @@ if struct_exists(info,"genre") and info.genre == CARDACT_GENRES.ATTACK and value
 //Action
 repeatedTimes = 0;
 usedAct = false;
-var _actTime = 60 + info.attackSpd * (targetEnemy ? global.cardsSpeed.player : global.cardsSpeed.enemy);
+var _actTime = info.attackSpd * (targetEnemy ? global.cardsSpeed.player : global.cardsSpeed.enemy);
 _actTime = clamp(_actTime, 5, 9999999);
 if info.type == CARDTYPES.KAOS then _actTime = 60;
 if combo then _actTime = 80;

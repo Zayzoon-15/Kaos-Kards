@@ -1,6 +1,7 @@
 deltaAlarmSetup();
 
 //Set Sprite
+global.currentEnemy ??= enemyInfo.dog;
 sprite_index = global.currentEnemy.sprite;
 
 //Animation

@@ -57,4 +57,4 @@ if global.repeatTimes >= repeatedTimes and info.type == CARDTYPES.ACTION
     d_alarm[0] = 100;
 }
 
-print("Card Action Fired", $"{info.name} | {cardId}");
+print("Card Action Fired", $"{info.name} | {cardId} | {value}");

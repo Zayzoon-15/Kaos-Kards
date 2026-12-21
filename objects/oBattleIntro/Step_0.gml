@@ -4,3 +4,5 @@ if point_in_rectangle(mouse_x,mouse_y,enemyX - sprite_width/2,enemyY - sprite_he
     enemyShake += 5;
     audioPlaySfx(snShake,2.2,2.5);
 }
+
+deltaAlarmStep();

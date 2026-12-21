@@ -57,11 +57,13 @@ action = function () {
         if instance_exists(oComboBtn) then ds_list_insert(playerActions, 0, oComboBtn.toggle);
         
         //Add Players Actions In Order
-        for (var i = 1; i < 3; i++) {
+        for (var i = 0; i < 4; i++) {
         	with oSlot {
                 if slotId == i {
                     if i == 0 {
-                        addPlayerKaos(card);
+                        if filled {
+                            addPlayerKaos(card);
+                        } else ds_list_insert(playerActions, slotId, undefined);
                     } else {
                         if filled {
                             addPlayerAction(card);

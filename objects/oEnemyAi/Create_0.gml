@@ -384,7 +384,7 @@ for (var i = 0; i < array_length(diceVals); i++) {
     }
     
     //Remove Duplicate Hand
-    //array_delete(hand,_bestIndex,1);
+    array_delete(hand,_bestIndex,1);
     
 }
 

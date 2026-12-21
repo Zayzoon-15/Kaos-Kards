@@ -1,5 +1,7 @@
 #region --- Mouse ---
 
+var _uiOpen = isUi ? false : global.menuOpen;
+
 //Follow Mouse If Grabbed
 if grabbed {
 	
@@ -44,7 +46,7 @@ if grabbed {
 }
 
 //Set Hover
-if touchingMouse() and !checkTouchingCards() and !global.holdingCard and hoverable and lastHeldFrames <= 5 {
+if touchingMouse() and !checkTouchingCards() and !global.holdingCard and hoverable and lastHeldFrames <= 5 and !_uiOpen {
 	
 	//Set Hover
 	if !hover {
