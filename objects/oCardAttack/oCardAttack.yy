@@ -11,8 +11,8 @@
   "name":"oCardAttack",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"Kaos",
+    "path":"folders/Objects/Game/Kaos.yy",
   },
   "parentObjectId":{
     "name":"oParCard",

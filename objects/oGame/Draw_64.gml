@@ -1,3 +1,4 @@
+
 //Draw Game Version
 if global.showGameVer
 {

@@ -16,7 +16,7 @@ if state == CARDSTATE.GRABBED
             //Swap Places
             if _actionSlot.filled
             {
-                with oCard
+                with oCard_OLD
                 {
                     if state == CARDSTATE.PLACED and slot == _actionSlot.id
                     {
@@ -45,7 +45,7 @@ if state == CARDSTATE.GRABBED
         	
             var _stopSwap = false;
             
-            with oCard
+            with oCard_OLD
             {
                 if state == CARDSTATE.PLACED and slot == _specialSlot.id
                 {
@@ -61,7 +61,7 @@ if state == CARDSTATE.GRABBED
             {
                 if _specialSlot.filled
                 {
-                    with oCard
+                    with oCard_OLD
                     {
                         if state == CARDSTATE.PLACED and slot == _specialSlot.id
                         {

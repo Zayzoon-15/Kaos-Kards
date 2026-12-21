@@ -107,7 +107,7 @@ removeCardFromHand = function()
     {
         ds_list_delete(playerHand,cardId);
         
-        with oCard
+        with oCard_OLD
         {
             if cardId > other.cardId
             {

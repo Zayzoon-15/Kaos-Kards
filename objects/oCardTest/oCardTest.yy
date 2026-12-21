@@ -10,8 +10,8 @@
   "name":"oCardTest",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"_Testing",
+    "path":"folders/Objects/_Testing.yy",
   },
   "parentObjectId":{
     "name":"oParCard",
