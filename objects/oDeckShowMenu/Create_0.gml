@@ -143,10 +143,10 @@ createCards = function()
             _discarded = true;
         }
         
-        instance_create_depth(boxPos.x,y,depth-2,oDeckShowCards,{
+        instance_create_depth(boxPos.x,y,depth-2,oCardDeckMenu,{
             info : _deck[i],
-            placed : _placed,
-            discarded : _discarded,
+            cardPlaced : _placed,
+            cardDiscarded : _discarded,
             cardId : _cardId,
             boxWidth : boxWidth
         });
@@ -156,6 +156,6 @@ createCards();
 
 
 //Animate
-TweenEasyFade(0,1,0,10,EaseOutCubic);
+TweenEasyFade(0,1,0,10/60,EaseOutCubic);
 //TweenEasyMove(x,sprite_height+room_height,x,ROOM_CENTER.y,0,15,EaseOutBackSoft);
 //TweenEasyScale(1,image_yscale,image_xscale,image_yscale,0,10,EaseOutCubic);

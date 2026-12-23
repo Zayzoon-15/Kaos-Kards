@@ -2,9 +2,9 @@
 if room == rTesting
 {
     cards = [
-        actionCards.bread,
-        actionCards.gato,
-        actionCards.perro,
+        CardsAction.Bread,
+        CardsAction.Gato,
+        CardsAction.Perro,
     ];
 }
 
@@ -23,7 +23,7 @@ if !array_is_empty(extra) then special = true;
 instance_create_depth(ROOM_CENTER.x,SCREEN_HEIGHT - 100,depth-1,oRewardButton);
 
 //Angle
-TweenEasyScale(0,0,1,1,0,30,EaseOutBack);
+TweenEasyScale(0,0,1,1,0,30/60,EaseOutBack);
 image_angle = 180;
 targetAngle = 0;
 angleSpd = .1;
@@ -107,7 +107,7 @@ for (var i = 0; i < array_length(cards); i++) {
     var _y = cardHandSep(_totalRows,_curRow,center.y,heightSep);
 
     //Create Card
-    instance_create_depth(_x, _y, depth - 2, oRewardCard, {
+    instance_create_depth(_x, _y, depth - 2, oCardReward, {
         info : cards[i],
         cardId : i
     });
@@ -121,8 +121,8 @@ global.playerFullDeck = array_concat(global.playerFullDeck,cards);
 
 
 //Uncle Pickle Show Up
-if tourney == tourneyInfo.debut or room == rTesting
-{
-    instance_create_depth(0,0,depth-4,oRewardUnc);
-    special = true;
-}
+//if tourney == tourneyInfo.debut or room == rTesting
+//{
+    //instance_create_depth(0,0,depth-4,oRewardUnc);
+    //special = true;
+//}

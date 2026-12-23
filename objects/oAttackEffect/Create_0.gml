@@ -2,7 +2,7 @@
 mapId = targetEnemy ? enemyEffects : playerEffects;
 
 //Nerf Value
-value = info.totalTime == undefined ? value : ceil(value/3);
+value = info.totalTime == undefined ? value : ceil(value/2);
 
 //Useful Vars
 effectValue = 0;

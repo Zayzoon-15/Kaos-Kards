@@ -28,5 +28,5 @@ curveSpd = .04;
 textShowSpd = .5;
 
 //Animate
-TweenEasyScale(.5,.5,1,1,0,30,EaseOutBack);
-TweenEasyFade(0,1,0,20,EaseOutCubic);
+TweenEasyScale(.5,.5,1,1,0,30/60,EaseOutBack);
+TweenEasyFade(0,1,0,20/60,EaseOutCubic);

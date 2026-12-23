@@ -20,8 +20,8 @@ if touchingMouse() and canGrab
     if mouse_check_button_released(mb_left) and pressed and !shopMenu
     {
         //Fade Out Cards
-        with oRewardCard {
-            TweenEasyFade(1,0,0,20,EaseOutCubic);
+        with oCardReward {
+            TweenEasyFade(1,0,0,20/60,EaseOutCubic);
             timeSourceCreate(20,instance_destroy,[self.id],time_source_units_frames);
         }
         

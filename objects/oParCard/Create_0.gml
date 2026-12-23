@@ -51,6 +51,12 @@ scaleVelX = 0;
 scaleVelY = 0;
 scaleEaseMethod = EASE_METHOD.LERP;
 
+//Scale Changes
+scaleNormalX = image_xscale;
+scaleNormalY = image_yscale;
+scaleGrabbedX = .1; //The amount it changes based on the normal scale (scaleNormal + scaleGrabbed is the scale used)
+scaleGrabbedY = .1;
+
 //Draw Vars
 drawXScale = 1; //The xscale used to see if the card is flipped
 drawShakeX = 0; //The shake of the card on the x scale
@@ -101,6 +107,8 @@ depthChange = 10; //How much the depth changes when grabbed based on its origina
 depthHoverChange = 0; //How much the depth changes when hovered
 depthBasedOnId = true; //If it should change its depth based on the cardId *Used for in hand cards*
 ogLayer = layer;
+targetLayer = "Cards"; //The layer to go to once grabbed
+layerEffectDepth = true; //If the layer is changed once grabbed 
 
 #endregion
 

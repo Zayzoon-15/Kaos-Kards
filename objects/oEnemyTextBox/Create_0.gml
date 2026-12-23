@@ -12,7 +12,7 @@ startTalking = false;
 doneTalking = false;
 
 //Fade In
-TweenEasyFade(0,1,0,15,EaseOutCubic);
+TweenEasyFade(0,1,0,15/60,EaseOutCubic);
 
 //Timers
 timeSourceCreate(10,function() {

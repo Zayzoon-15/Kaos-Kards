@@ -103,7 +103,7 @@
         _card.juice(false);
         
         //Apply Poison
-        attackEffectAdd(effectInfo.poison,_card.value*.7,_targetEnemy);
+        attackEffectAdd(effectInfo.poison,_card.value,_targetEnemy);
         
         //Get Current Temp Health
         var _tempHp = _targetEnemy ? global.enemyTempHp : global.playerTempHp

@@ -17,8 +17,8 @@ if grabbed {
     
 	
     //Set Layer
-    if layer_exists("Cards") {
-        layer = layer_get_id("Cards");
+    if layer_exists(targetLayer) and layerEffectDepth {
+        layer = layer_get_id(targetLayer);
         startDepth = layer_get_depth(layer);
     }
     
@@ -31,8 +31,10 @@ if grabbed {
 		lastHeldFrames = 10;
         
         //Set Layer
-        layer = ogLayer;
-        startDepth = layer_get_depth(layer);
+        if layerEffectDepth {
+            layer = ogLayer;
+            startDepth = layer_get_depth(layer);
+        }
 	
 		//Set State
 		state = CARD_STATES.PLACED;
@@ -158,8 +160,8 @@ if !grabbed {
 			shadowTargetSize = 0.05;
 			
 			//Set Size
-			scaleTargetX = 1;
-			scaleTargetY = 1;
+			scaleTargetX = scaleNormalX;
+			scaleTargetY = scaleNormalY;
 		}
 		
 		//3D Flip
@@ -198,8 +200,8 @@ if !grabbed {
         maxShadow = baseMaxShadow + 5;
 	
 		//Set Scale
-		scaleTargetX = 1.1;
-		scaleTargetY = 1.1;
+		scaleTargetX = scaleNormalX + scaleGrabbedX;
+		scaleTargetY = scaleNormalY + scaleGrabbedY;
 	
 		//3D Rotation
 		var _3dRotDir = clamp((xprevious-x), -40, 40);

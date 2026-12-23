@@ -21,11 +21,7 @@ playerDeck = [
     CardsAction.Slash,
 	
     //Dice
-    //CardsDice.Reroll,
-    //CardsDice.Upgrade,
-    
-    //Kaos FOR NOW
-    CardsKaos.Swoop
+    CardsDice.Reroll,
 
 ];
 

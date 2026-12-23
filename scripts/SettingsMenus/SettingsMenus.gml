@@ -129,14 +129,14 @@ function SettingsMenus()
             SettingsButtons.Button("Unlock All Cards",function()
             {
                 global.playerFullDeck = [];
-                var _allCards = array_concat(variable_struct_get_names(actionCards),variable_struct_get_names(diceCards),variable_struct_get_names(kaosCards));
+                var _allCards = array_concat(variable_struct_get_names(static_get(CardsAction)),variable_struct_get_names(static_get(CardsDice)),variable_struct_get_names(static_get(CardsKaos)));
                 for (var i = 0; i < array_length(_allCards); i++) {
                     
                     //Get Card
                     var _info = undefined;
-                    if struct_exists(actionCards,_allCards[i]) then _info = struct_get_variable(actionCards,_allCards[i]);
-                    if struct_exists(diceCards,_allCards[i]) then _info = struct_get_variable(diceCards,_allCards[i]);
-                    if struct_exists(kaosCards,_allCards[i]) then _info = struct_get_variable(kaosCards,_allCards[i]);
+                    if struct_exists(static_get(CardsAction),_allCards[i]) then _info = struct_get_variable(static_get(CardsAction),_allCards[i]);
+                    if struct_exists(static_get(CardsDice),_allCards[i]) then _info = struct_get_variable(static_get(CardsDice),_allCards[i]);
+                    if struct_exists(static_get(CardsKaos),_allCards[i]) then _info = struct_get_variable(static_get(CardsKaos),_allCards[i]);
                     
                     array_push(global.playerFullDeck,_info);
                 }

@@ -5,7 +5,7 @@ draw_rectangle(SCREEN_EDGE.left,0,SCREEN_EDGE.right,SCREEN_HEIGHT,false);
 
 //Rotate
 if canInteract then targetAngle -= angleSpd;
-image_angle = lerp(image_angle,targetAngle,.1);
+image_angle = lerp_dt(image_angle,targetAngle,.1);
 
 //Draw Flash
 drawReset();

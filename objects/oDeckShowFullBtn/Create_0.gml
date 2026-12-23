@@ -14,7 +14,7 @@ textXScale = 0;
 distX = x - oDeckShowMenu.x;
 distY = y - oDeckShowMenu.bbox_bottom;
 
-TweenEasyFade(0,1,0,10,EaseOutCubic);
+TweenEasyFade(0,1,0,10/60,EaseOutCubic);
 
 //Action
 action = function()
@@ -22,6 +22,6 @@ action = function()
     oDeckShowMenu.showPlaced = false;
     
     //Juice
-    oDeckShowCards.image_xscale += .1;
-    oDeckShowCards.image_yscale += .1;
+    oCardDeckMenu.image_xscale += .1;
+    oCardDeckMenu.image_yscale += .1;
 }

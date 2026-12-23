@@ -38,7 +38,7 @@ if diceId == 3 {
     //Do After Range Function
     var _slotId = 0;
     repeat (4) {
-        with oCard
+        with oCardPrepare
         {
     
             if state == CARDSTATE.PLACED and variable_struct_exists(info,"afterRange") and info.afterRange != undefined and slot.slotId == _slotId
