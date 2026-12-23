@@ -14,7 +14,7 @@ if room == rKaos
 
 //Give Reward
 //global.tourneyReward = tourneyInfo.debut
-if room == rTournies and global.tourneyReward != undefined and !array_contains(global.tourneysBeaten,global.tourneyReward)
+if (room == rTournies or room == rMainMenu) and global.tourneyReward != undefined and !array_contains(global.tourneysBeaten,global.tourneyReward)
 {
     //Get All Cards
     var _allCards = [];

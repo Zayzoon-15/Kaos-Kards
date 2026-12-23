@@ -32,7 +32,7 @@ action = function()
 {
     if quit
     {
-        transStart(rTournies);
+        transStart(rMainMenu);
     	timeSourceCreate(.3,eventGameReset,[true]);
         
         exit;
@@ -41,7 +41,7 @@ action = function()
     //Leave Game
     if global.currentTourney == undefined
     {
-    	transStart(rTournies);
+    	transStart(rMainMenu);
     	timeSourceCreate(.3,eventGameReset,[true]);
     } else {
 
@@ -52,7 +52,7 @@ action = function()
 
         if global.tourneyEnemiesBeaten >= array_length(global.currentTourney.enemies)
         {
-            transStart(rTournies);
+            transStart(rMainMenu);
             timeSourceCreate(.3,eventGameReset,[true]); //Reset Game
             global.tourneyReward = global.currentTourney;
         } else {

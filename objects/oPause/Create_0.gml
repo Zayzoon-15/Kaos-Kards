@@ -1,5 +1,5 @@
 //Disabled Rooms (Rooms where pause menu can not be opened)
-disabledRooms = [rSetup];
+disabledRooms = [rSetup, rMainMenu];
 
 //Screenshot
 screenshot = undefined;

@@ -19,7 +19,8 @@ function FiggySetup() {
         Figgy.Button("Kaos",function(){if global.currentEnemy == undefined {global.currentEnemy = enemyInfo.dog} transStart(rKaos)});
         Figgy.Button("Break Room",function(){transStart(rBreakRoom)});
         Figgy.Separator("Menus");
-        Figgy.Button("Menu",function(){transStart(rTournies)});
+        Figgy.Button("Menu",function(){transStart(rMainMenu)});
+        Figgy.Button("Freeplay",function(){transStart(rTournies)});
         Figgy.Button("Tourney Selector",function(){transStart(rTourneyMenu)});
         Figgy.Button("DeckBuilder",function(){transStart(rDeckBuilder1)});
         Figgy.Separator("Testing");

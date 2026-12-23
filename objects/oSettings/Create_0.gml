@@ -82,4 +82,9 @@ destroySettings = function()
     instance_activate_object(oPauseResume);
     instance_activate_object(oPauseReturn);
     instance_activate_object(oPauseSettings);
+    
+    //Reactivate If MainMenu
+    if room == rMainMenu {
+        instance_activate_all();
+    }
 }

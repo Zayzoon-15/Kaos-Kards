@@ -9,7 +9,7 @@ stickToScreenRight = false;
 action = function()
 {
     //Transition
-    transStart(rTournies);
+    transStart(rMainMenu);
     
     //Don't Hover
     canHover = false;

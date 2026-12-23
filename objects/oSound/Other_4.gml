@@ -21,7 +21,7 @@ if room == rKaos
     audioPlaySong(global.currentEnemy.customSong.kaos);
 }
 
-if room == rTournies or room == rTourneySelector
+if room == rTournies or room == rTourneySelector or room == rMainMenu
 {
     audioPlaySong("Menu");
 }
