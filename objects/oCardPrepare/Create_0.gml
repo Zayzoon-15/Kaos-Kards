@@ -25,13 +25,17 @@ TweenFire(self, EaseOutBack, TWEEN_MODE_ONCE, true, 0, 1, "card3dRot", 180, 0);
 
 putCardInHand = function()
 {
+    print("CARD PLACE IN HAND", info.name);
+    
     //Hover
     hover = false;
     
     //Add To Hand
-    ds_list_add(playerHand,self);
-    cardId = oDeck.currentCard;
-    oDeck.currentCard ++;
+    ds_list_add(playerHand,self.id);
+    cardId = ds_list_size(playerHand)-1;//oDeck.currentCard;
+    oDeck.currentCard = ds_list_size(playerHand);
+    
+    ds_debug_print(playerHand,ds_type_list);
     
     //Change State
     state = CARD_STATES.HAND;
@@ -41,7 +45,10 @@ removeFromHand = function() {
     //Remove Card From Hand
     if state == CARD_STATES.HAND
     {
+        print("CARD REMOVE", info.name);
+        
         ds_list_delete(playerHand,cardId);
+        ds_debug_print(playerHand,ds_type_list);
         
         with oCardPrepare
         {
@@ -52,7 +59,7 @@ removeFromHand = function() {
         }
         
         //Set Deck
-        oDeck.currentCard --;
+        oDeck.currentCard = ds_list_size(playerHand);
     }
 }
 
@@ -110,7 +117,7 @@ setDiceTargeted = function(_targeted = true) {
 onGrab = function() {
     
 	removeFromHand();
-    if oDice.state == DICE_STATES.IDLE then setDiceTargeted(false);
+    if instance_exists(oDice) and oDice.state == DICE_STATES.IDLE then setDiceTargeted(false);
     
 }
 

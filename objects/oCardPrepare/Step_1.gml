@@ -34,7 +34,6 @@ if !grabbed {
 			//Place Card
 			if keyCheckPressed(global.keyPlace) {
                 timeSourceCreate(1, function() {
-    				
     				//Get Target Slot
     				var _swap = true;
     				var _filledSlot = true;
@@ -112,7 +111,7 @@ if !grabbed {
     					createAlertMessage("No Slots Open");
     					shake += 5;
     				}
-    				
+    				                    
                 }, [], time_source_units_frames);
             }
 			

@@ -76,6 +76,8 @@ combineValues = function() {
     with oCardPrepare {
         if state == CARD_STATES.PLACED and info.type == CARDTYPES.DICE {
             _extraCombine = 1;
+            
+            d_alarm[3] = 30;
         }
     }
     

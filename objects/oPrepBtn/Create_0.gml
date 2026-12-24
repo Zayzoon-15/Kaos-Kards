@@ -59,9 +59,9 @@ action = function () {
         //Add Players Actions In Order
         for (var i = 0; i < 4; i++) {
         	with oSlot {
-                if slotId == i {
+                if slotId == i and !disabled {
                     if i == 0 {
-                        if filled {
+                        if filled and !used {
                             addPlayerKaos(card);
                         } else ds_list_insert(playerActions, slotId, undefined);
                     } else {
