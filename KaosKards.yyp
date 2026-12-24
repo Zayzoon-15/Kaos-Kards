@@ -1123,6 +1123,7 @@
   "resourceVersion":"2.0",
   "RoomOrderNodes":[
     {"roomId":{"name":"rSetup","path":"rooms/rSetup/rSetup.yy",},},
+    {"roomId":{"name":"rBreakRoom","path":"rooms/rBreakRoom/rBreakRoom.yy",},},
     {"roomId":{"name":"rMainMenu","path":"rooms/rMainMenu/rMainMenu.yy",},},
     {"roomId":{"name":"rTestingCard","path":"rooms/rTestingCard/rTestingCard.yy",},},
     {"roomId":{"name":"rTesting","path":"rooms/rTesting/rTesting.yy",},},
@@ -1132,7 +1133,6 @@
     {"roomId":{"name":"rTestingCardKaos","path":"rooms/rTestingCardKaos/rTestingCardKaos.yy",},},
     {"roomId":{"name":"rDeckBuilder2","path":"rooms/rDeckBuilder2/rDeckBuilder2.yy",},},
     {"roomId":{"name":"rDeckBuilder1","path":"rooms/rDeckBuilder1/rDeckBuilder1.yy",},},
-    {"roomId":{"name":"rBreakRoom","path":"rooms/rBreakRoom/rBreakRoom.yy",},},
     {"roomId":{"name":"rTourneyMenu","path":"rooms/rTourneyMenu/rTourneyMenu.yy",},},
     {"roomId":{"name":"rTvChoose","path":"rooms/rTvChoose/rTvChoose.yy",},},
     {"roomId":{"name":"rTestingMusic","path":"rooms/rTestingMusic/rTestingMusic.yy",},},
