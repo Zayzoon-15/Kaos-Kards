@@ -1,6 +1,11 @@
 //Inherit the parent event
 event_inherited();
 
+if global.playerHp <= 0 or global.enemyHp <= 0 {
+    instance_destroy();
+    exit;
+}
+
 //Set Info To See It I Code
 info ??= CardsAction.Bread;
 

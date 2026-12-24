@@ -17,7 +17,7 @@ with oCardAttack {
 //Loop Again If There Are Attacks Left
 if _attcksExists
 {
-	d_alarm[2] = 30;
+	d_alarm[2] = 40;
 	exit;
 }
 

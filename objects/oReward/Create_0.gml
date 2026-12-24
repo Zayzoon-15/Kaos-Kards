@@ -117,7 +117,7 @@ for (var i = 0; i < array_length(cards); i++) {
 }
 
 //Give Cards To Player
-global.playerFullDeck = array_concat(global.playerFullDeck,cards);
+//global.playerFullDeck = array_concat(global.playerFullDeck,cards);
 
 
 //Uncle Pickle Show Up

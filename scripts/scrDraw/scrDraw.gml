@@ -199,6 +199,8 @@ function spriteLoopFrames(_frame,_anims = 4,_targetSprite = sprite_index,_change
 /// @param {real} _thickness The cards edge thickness (Default = 8)
 /// @param {real} _imageblend The image blend for the card (Default = image_blend)
 /// @param {real} _alpha The alpha of the card (Default = image_alpha)
+/// @param {real} _xscale The xscale of the card (Default = image_xscale)
+/// @param {real} _yscale The yscale of the card (Default = image_yscale)
 function drawCard3d(_x, _y, _front, _back, _angle, _rot, _thickness = CARD_THICKNESS, _imageblend = image_blend, _alpha = image_alpha,_xscale=image_xscale,_yscale=image_yscale)
 {
     if _angle != 0 and global.cardFlip
@@ -317,10 +319,10 @@ function drawCard3d(_x, _y, _front, _back, _angle, _rot, _thickness = CARD_THICK
                 _alpha
             ]);
             
-            draw_sprite_ext(_front,0,_x,_y,image_xscale,image_yscale,_rot,_imageblend,_alpha);
+            draw_sprite_ext(_front,0,_x,_y,_xscale,_yscale,_rot,_imageblend,_alpha);
             
             shader_reset();
-        } else draw_sprite_ext(_front,0,_x,_y,image_xscale,image_yscale,_rot,_imageblend,_alpha);
+        } else draw_sprite_ext(_front,0,_x,_y,_xscale,_yscale,_rot,_imageblend,_alpha);
         
     }
     

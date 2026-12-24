@@ -14,4 +14,4 @@ d_hspeed = irandom_range(2,7) * dir;
 rotateSpd = .01;
 
 //Value
-value = irandom_range(2,8);
+value = irandom_range(1,8);

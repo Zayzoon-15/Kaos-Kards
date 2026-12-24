@@ -32,7 +32,7 @@ action = function()
     audioPlaySfx(snFire2,.95,1.05);
     
     //Effects
-	attackEffectAdd(effectInfo.fire,value,targetEnemy);
+	attackEffectAdd(effectInfo.fire,value/2,targetEnemy);
 	
     //Destroy
     instance_destroy();

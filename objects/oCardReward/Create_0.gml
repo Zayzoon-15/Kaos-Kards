@@ -3,7 +3,11 @@ setSize(.7);
 //Inherit the parent event
 event_inherited();
 
-//Info
+//Toggles
+grabbable = false;
+rewardSelected = false;
+
+//Layer
 isUi = true;
 layerEffectDepth = false;
 
@@ -16,6 +20,15 @@ sineTimes = {
 }
 sineX = 0;
 sineY = 0;
+
+//Outline
+outlineWidth = .08;
+outlineAlpha = 0;
+switch (info.type) {
+	case CARDTYPES.ACTION: outlineColor = CARD_COLORS.ACT break;
+    case CARDTYPES.DICE: outlineColor = CARD_COLORS.DICE break;
+	case CARDTYPES.KAOS: outlineColor = CARD_COLORS.KAOS break;
+}
 
 //Let Go
 onLetgo = function() {
@@ -43,6 +56,23 @@ onLetgo = function() {
         _card.placedY = _ogY;
         _card.cardId = _ogId;
     }
+}
+
+//Choose Card
+cardPressed = function() {
     
+    //Set Selected
+    with oCardReward {rewardSelected = false;}
+    rewardSelected = true;
     
+    //Juice
+    image_xscale += .7;
+    image_yscale += .7;
+    effectStar(x, y, 8, true, 10, 15);
+    
+    //Button Juice
+    with oRewardButton {
+        xscale += .1;
+        yscale += .1;
+    }
 }

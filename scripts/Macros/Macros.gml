@@ -17,6 +17,11 @@ enum EASE_METHOD {
     LERP,
     SPRING
 }
+enum CARD_COLORS {
+    ACT = #A09BB7,
+    DICE = #9BADB7,
+    KAOS = #AEB79B
+}
 
 //Screen
 #macro ROOM_CENTER new Vector2(room_width/2,room_height/2)

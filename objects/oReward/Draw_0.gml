@@ -14,21 +14,16 @@ draw_self();
 #region Draw Text
 
 //Setup
-textSetup(fnMain,fa_center,fa_bottom,c_white,image_alpha);
-var _dist = 250;
+textSetup(fnMain,fa_center,fa_top,c_white,image_alpha);
 var _scale = 3 * image_yscale;
-var _textNorm = special ? "You Got  " : "You Got Cards!";
-var _textWave = special ? "Uhhh..." : "";
-var _textCombinedWidth = string_width(_textNorm + _textWave) * _scale;
 
-//Got Text
-draw_text_transformed(x - (string_width(_textWave)*_scale)/2,y - _dist,_textNorm,_scale,_scale,0);
-
-//Uhhh Text
-if string_length(_textWave) > 1
-{
-    draw_text_wave_transformed(x + (string_width(_textNorm)*_scale)/2,y - _dist,_textWave,string_width(_textWave),3,0.003,_scale,_scale);
+//Text
+var _text = "Take A Card From Your Enemy";
+if special {
+    _text = "You Got [wave]Uhhh...[/wave]";
 }
+
+draw_text_scribble(x, y - 300, $"[scale,{_scale}]{_text}");
 
 //Reset Draw
 drawReset();

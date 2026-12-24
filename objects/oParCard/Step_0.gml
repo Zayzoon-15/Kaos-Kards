@@ -82,6 +82,7 @@ if touchingMouse() and !checkTouchingCards() and !global.holdingCard and hoverab
     //Set Pressed
     if mouse_check_button_released(mb_left) and pressed {
         pressed = false;
+        cardPressed();
         
         //Attempted Grab
         if grabTime < grabTargetTime then attemptedGrab();
@@ -134,6 +135,12 @@ if goToTarget {
 //Hover Effect
 if !grabbed {
 	
+    //Set Size
+    if doBaseHoverJuice {
+        scaleTargetX = scaleNormalX;
+        scaleTargetY = scaleNormalY;
+    }
+    
 	//Hover
 	if hover and !checkTouchingCards() {
 		
@@ -158,10 +165,6 @@ if !grabbed {
 			//Set Shadow Properties
 			shadowOffsetY = 0;
 			shadowTargetSize = 0.05;
-			
-			//Set Size
-			scaleTargetX = scaleNormalX;
-			scaleTargetY = scaleNormalY;
 		}
 		
 		//3D Flip

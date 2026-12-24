@@ -7,11 +7,11 @@ isMenuButton = true;
 
 //Info
 drawInfo = false;
-text = "Okay";
+text = "This One!";
 
 //Text
 textXScale = 0;
-TweenEasyFade(0,1,0,10,EaseOutCubic);
+TweenEasyFade(0,1,0,10/60,EaseOutCubic);
 
 
 //Action

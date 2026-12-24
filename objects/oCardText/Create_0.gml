@@ -42,7 +42,7 @@ if range != undefined then text += $"[s][s][m]Range: {range[0]} - {range[1]}";
 //Box Color
 boxColor = c_white;
 switch (type) {
-	case CARDTYPES.ACTION: boxColor = #A09BB7 break;
-    case CARDTYPES.DICE: boxColor = #9BADB7 break;
-	case CARDTYPES.KAOS: boxColor = #AEB79B break;
+	case CARDTYPES.ACTION: boxColor = CARD_COLORS.ACT break;
+    case CARDTYPES.DICE: boxColor = CARD_COLORS.DICE break;
+	case CARDTYPES.KAOS: boxColor = CARD_COLORS.KAOS break;
 }

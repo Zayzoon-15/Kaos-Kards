@@ -270,5 +270,10 @@ attemptedGrab = function() {
     
 }
 
+//Fires when the card is pressed
+cardPressed = function() {
+    
+}
+
 #endregion
 

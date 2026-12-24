@@ -4,7 +4,7 @@ var _createCombo = function(_card,_targetEnemy)
 {
     //Create Cards
     for (var i = 0; i < 3; i++) {
-        var _inst = instance_create_layer(getXPos(i),_targetEnemy ? room_height - yOffset : yOffset,"Cards",oAttackCard,{
+        var _inst = instance_create_layer(getXPos(i),_targetEnemy ? room_height - yOffset : yOffset,"Cards",oCardAttack,{
             info : _card.info,
             value : _card.value,
             cardPlacement : _card.index,
@@ -32,7 +32,7 @@ var _createCards = function(_targetEnemy = true)
         {
             //Get Speed
             var _speed = _card.info.showSpd * (_targetEnemy ? global.cardsSpeed.player : global.cardsSpeed.enemy);
-            var _showTime = _speed + (60 * (i-1));
+            var _showTime = _speed + (40 * (i-1));
             _totalTime += _showTime;
             
             //PRINT FOR DEBUG
