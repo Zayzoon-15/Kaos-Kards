@@ -60,7 +60,7 @@ _aiChooseGoal = function()
     
     //Choose Goal
     if _hpRatio < 0.5 * ai.skill return "SURVIVE";
-    if global.enemyComboMeter >= 100 return "COMBO";
+   // if global.enemyComboMeter >= 100 return "COMBO";
     if global.playerHp < 10 return "FINISH"; //Player can die in one hit
     if random(1) < ai.kaosLove * 0.2 return "KAOS";
     return "ATTACK";
