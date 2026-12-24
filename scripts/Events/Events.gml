@@ -140,8 +140,6 @@ function eventGameReset(_hardReset = true)
 ///@desc This event plays when the next round starts
 function eventNextRoundStarted()
 {
-    global.tutorial = true;
-    
     //Set Gamestate
     gameState = GAMESTATES.PREPARE;
     
