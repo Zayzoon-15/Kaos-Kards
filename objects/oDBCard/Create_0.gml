@@ -49,6 +49,7 @@ onLetgo = function() {
     //Put Card In Slot
     if place_meeting(x, y, oDBInsertHole) {
         removeCard();
+        exit;
     }
     
     //Get Touching Cards

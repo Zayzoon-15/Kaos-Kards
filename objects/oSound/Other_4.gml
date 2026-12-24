@@ -1,6 +1,6 @@
 ///@desc Play Correct Songs
 
-if room == rPrepare
+if room == rPrepare and !global.tutorial
 {
     //Set Enemy If None
     if global.currentEnemy == undefined {

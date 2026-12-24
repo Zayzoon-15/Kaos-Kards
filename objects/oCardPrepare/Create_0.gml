@@ -191,3 +191,8 @@ destroy = function(_disableSlot = true) {
 }
 
 #endregion
+
+if global.tutorial {
+    canUse = false;
+    grabbable = false;
+}

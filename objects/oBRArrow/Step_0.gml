@@ -1,8 +1,13 @@
+//Set Can Hover
+if instance_exists(oBRIntroDialogue) {
+    canHover = false;
+} else canHover = true;
+
 //Stick To Screen
 x = global.stickItemsToScreen ? getPosToWindow(false) : xstart;
 
 //Touching
-if (touchingMouse() and !global.menuOpen and !global.midTrans) or image_speed == 1
+if (touchingMouse() and !global.menuOpen and !global.midTrans and canHover) or image_speed == 1
 {
     ////Hover
     //if !hover

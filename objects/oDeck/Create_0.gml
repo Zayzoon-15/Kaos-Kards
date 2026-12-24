@@ -74,7 +74,9 @@ tipBoxTouching = false;
 #region --- Card Functions ---
 
 attemptedGrab = function() {
-    instance_create_layer(0, 0, "Effects", oDeckShowMenu);
+    if !global.tutorial {
+        instance_create_layer(0, 0, "Effects", oDeckShowMenu);
+    }
     //createAlertMessage("This is where the deck menu would open",120);
     //timeSourceCreate(1.5, createAlertMessage, ["Which we don't have right now...\n-_-",120]);
 }

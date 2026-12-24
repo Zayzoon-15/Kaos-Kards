@@ -1,3 +1,12 @@
+//Destroy
+if global.currentTourney != tourneyInfo.debut or !global.firstGame {
+    instance_destroy();
+    instance_destroy(oBRSkipDialogueBtn);
+    exit;
+}
+
+global.tutorial = true;
+
 //Dialogue lines
 //[time, "word", typing (optional, default=false)]
 introLines = [

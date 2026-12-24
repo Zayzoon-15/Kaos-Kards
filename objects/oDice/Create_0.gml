@@ -33,6 +33,7 @@ rollDice = function() {
     
     //Roll Dice Visually WOAH
     d_image_speed = 1;
+    stopSound = false;
     
     //Set State
     state = DICE_STATES.ROLLING;

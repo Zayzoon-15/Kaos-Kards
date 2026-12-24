@@ -10,18 +10,17 @@ playerDeck = [
     
 	//Action
 	CardsAction.Heal,
-	CardsAction.Heal,
-	CardsAction.Heal,
-	CardsAction.Shield,
-	CardsAction.Shield,
-	CardsAction.Shield,
+    CardsAction.Slash,
+    CardsAction.Shield,
     
-    CardsAction.Slash,
-    CardsAction.Slash,
-    CardsAction.Slash,
-	
-    //Dice
     CardsDice.Reroll,
+    
+	CardsAction.Heal,
+    CardsAction.Slash,
+    CardsAction.Shield,
+	CardsAction.Heal,
+    CardsAction.Slash,
+    CardsAction.Shield,
 
 ];
 

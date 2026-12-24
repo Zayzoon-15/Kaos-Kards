@@ -140,17 +140,25 @@ function eventGameReset(_hardReset = true)
 ///@desc This event plays when the next round starts
 function eventNextRoundStarted()
 {
+    global.tutorial = true;
+    
     //Set Gamestate
     gameState = GAMESTATES.PREPARE;
     
     //Enemy Intro Sequence
-    if global.gameRound == 0 and global.currentTourney != undefined
+    if global.gameRound == 0 and global.currentTourney != undefined and !global.tutorial
     {
         if global.isMiniBoss
         {
             instance_create_depth(0,0,-1,oMiniBossAlert);
         } else instance_create_depth(0,0,-1,oBattleIntro);
         
+    }
+    
+    //Start Tutorial
+    if global.tutorial {
+        audioPlaySong(noone);
+        instance_create_layer(0,0,"Ui",oTutorial);
     }
     
     //Increase Round

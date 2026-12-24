@@ -154,6 +154,8 @@ global.gameRound = 0;
 global.paused = false;
 global.menuOpen = false;
 global.timeSources = [];
+global.firstGame = true;
+global.tutorial = false;
 
 //Modes
 global.mobile = os_type == os_android or os_type == os_ios or os_type == os_gxgames;

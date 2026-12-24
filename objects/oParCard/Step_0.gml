@@ -172,7 +172,7 @@ if !grabbed {
 			
 			//Sound
 			audio_stop_sound(snCardHover);
-			audioPlaySfx(snCardFlip,.95,1.05);
+			audioPlaySfx(snCardFlip,.95,1.05, global.tutorial ? 0.4 : 1);
 			
 			//Tween Flip
 			var _dir = sign(mouse_x - x);

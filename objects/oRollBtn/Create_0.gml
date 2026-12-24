@@ -17,3 +17,7 @@ action = function () {
     //Don't Hover
     canHover = false;
 }
+
+condition = function() {
+    return !global.tutorial;
+}

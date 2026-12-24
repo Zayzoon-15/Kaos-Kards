@@ -2,6 +2,7 @@
 hover = false;
 pressed = false;
 clicked = false;
+canHover = true;
 
 //Animate
 image_speed = 0;
